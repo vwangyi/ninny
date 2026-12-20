@@ -20,6 +20,7 @@ echarts
 edcf
 elpis
 Emscripten
+esbuild
 Fenwick
 framwork
 fuxuankuang

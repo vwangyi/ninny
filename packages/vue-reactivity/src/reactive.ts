@@ -1,5 +1,9 @@
-import { track, trigger } from './effect';
 import { isObject } from './utils';
+import {
+  mutableHandlers,
+  readonlyHandlers,
+  shallowReactiveHandlers,
+} from './baseHandlers';
 
 export const enum ReactiveFlags {
   IS_REACTIVE = '__v_isReactive',
@@ -15,46 +19,84 @@ export interface Target {
   [ReactiveFlags.RAW]?: any;
 }
 
-export const targetMap = new WeakMap<Target, any>();
+// 为了区分普通代理reactive和readonly,我们分开进行存储
+export const reactiveMap = new WeakMap<Target, any>();
+export const readonlyMap = new WeakMap<Target, any>();
 
-export function reactive<T extends object>(target: T): T;
-export function reactive(target: object) {
+function createReactiveObject(
+  target: Target,
+  isReadonly: boolean,
+  baseHandlers: ProxyHandler<any>,
+) {
   // 如果target不是对象，直接返回
   if (!isObject(target)) {
     return target;
   }
 
   // 如果是已经代理过的对象，就不需要再进行代理了
-  if (targetMap.has(target)) {
-    return targetMap.get(target);
+  const proxyMap = isReadonly ? readonlyMap : reactiveMap;
+  const existingProxy = proxyMap.get(target);
+  if (existingProxy) {
+    return existingProxy;
   }
 
   // 判断是否是响应式对象
-  if (target[ReactiveFlags.IS_REACTIVE]) {
+  if (target[ReactiveFlags.RAW] && target[ReactiveFlags.IS_REACTIVE]) {
     return target;
   }
 
-  const proxy = new Proxy(target, {
-    get(target, key, receiver) {
-      if (key === ReactiveFlags.IS_REACTIVE) {
-        return true;
-      }
-      // todo: 收集依赖
-      track(target, key);
-      // 返回对象的相应属性值
-      const result = Reflect.get(target, key, receiver);
-      return result;
-    },
-    set(target, key, value, receiver) {
-      // todo: 触发更新
-      trigger(target, key);
-      // 设置对象的相应属性值
-      const result = Reflect.set(target, key, value, receiver);
-      return result;
-    },
-  });
+  const proxy = new Proxy(target, baseHandlers);
 
-  targetMap.set(target, proxy);
+  proxyMap.set(target, proxy);
 
   return proxy;
+}
+
+export function reactive<T extends object>(target: T): T;
+export function reactive(target: object) {
+  if (target && (target as Target)[ReactiveFlags.IS_READONLY]) {
+    return target;
+  }
+
+  return createReactiveObject(target, false, mutableHandlers);
+}
+
+/**
+ *  类型体操比较实用的一个小技巧，通过下面的代码可以看到深层计算之后的结果
+ *  T extends any ?
+ *  {
+ *  具体类型体操的代码
+ *  }
+ *  :never
+ */
+
+type DeepReadonly<T extends Record<string, any>> = T extends any
+  ? {
+      readonly [K in keyof T]: T[K] extends Record<string, any>
+        ? DeepReadonly<T[K]>
+        : T[K];
+    }
+  : never;
+
+export function readonly<T extends object>(target: T): DeepReadonly<T> {
+  return createReactiveObject(target, true, readonlyHandlers);
+}
+
+export function toRaw<T>(observed: T): T {
+  return (observed as Target)[ReactiveFlags.RAW] || observed;
+}
+
+export function shallowReactive<T extends object>(target: T): T {
+  return createReactiveObject(target, false, shallowReactiveHandlers);
+}
+
+export function isReadonly(value: unknown): boolean {
+  return !!(value && (value as Target)[ReactiveFlags.IS_READONLY]);
+}
+
+export function isReactive(value: unknown): boolean {
+  if (isReadonly(value)) {
+    return isReactive((value as Target)[ReactiveFlags.RAW]);
+  }
+  return !!(value && (value as Target)[ReactiveFlags.IS_REACTIVE]);
 }
