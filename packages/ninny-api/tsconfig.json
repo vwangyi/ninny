@@ -1,7 +1,9 @@
 {
   "extends": "../../tsconfig.json",
+  "include": ["src"],
   "compilerOptions": {
     "types": ["node"],
+    "typeRoots": ["./node_modules/@types", "./src/types"],
     "lib": ["esnext", "DOM"],
     "target": "ES2020",
     "module": "ESNext",
@@ -10,8 +12,6 @@
     "declaration": true,
     "isolatedModules": true, // 配合 esbuild 建议开
     "skipLibCheck": true,
-    "esModuleInterop": true,
     "outDir": "dist"
-  },
-  "include": ["src"]
+  }
 }

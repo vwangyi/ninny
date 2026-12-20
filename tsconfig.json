@@ -27,8 +27,6 @@
     "declarationMap": true,
     // 编译结果移除注释
     "removeComments": true,
-    // 启动esm 非es模块导出。可以用 import fs from 'fs'
-    "esModuleInterop": true,
     // ts发生语法错误时不生成编译结果
     "noEmitOnError": true,
     // 封装类的属性方法时 属性必须初始化 不初始化值为undefined 是不行的 （属性的初始化检查）
@@ -50,7 +48,6 @@
     // 如果你的ts很强就开启 不强就不开启
     "noImplicitAny": true,
     "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true
+    "experimentalDecorators": true
   }
 }

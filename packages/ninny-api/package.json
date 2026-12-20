@@ -22,5 +22,8 @@
       "cjs",
       "iife"
     ]
+  },
+  "dependencies": {
+    "@types/node": "catalog:"
   }
 }

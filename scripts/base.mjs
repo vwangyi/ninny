@@ -19,8 +19,11 @@ export const clearDist = packageName => {
 };
 
 const packages = [
-  'api', // api
-  'utils', // utils
+  'ninny-api',
+  'ninny-utils',
+  // 'ninny-element',
+  // 'ninny-model',
+  // 'ninny',
 ];
 
 // 获取所有子包的绝对路径
