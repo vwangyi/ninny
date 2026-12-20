@@ -1,10 +1,10 @@
 {
-  "name": "onepiece-cli",
+  "name": "@ninny/cli",
   "version": "1.0.2",
   "main": "index.js",
   "type": "module",
   "bin": {
-    "onepiece": "bin/onepiece.js"
+    "onepiece": "bin/ninny.js"
   },
   "scripts": {
     "publish:prod": "sh scripts/publish.prod.sh"
