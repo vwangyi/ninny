@@ -1,11 +1,11 @@
-const layer1 = document.querySelector("#layer1");
-const layer2 = document.querySelector("#layer2");
-const btn1 = document.querySelector("#btn1");
-const btn2 = document.querySelector("#btn2");
+const layer1 = document.querySelector('#layer1');
+const layer2 = document.querySelector('#layer2');
+const btn1 = document.querySelector('#btn1');
+const btn2 = document.querySelector('#btn2');
 
 const obj = {
   flag: true,
-  name: "张三",
+  name: '张三',
   age: 18,
 };
 
@@ -52,7 +52,7 @@ function trigger(target, key) {
   const effectsToRun = new Set();
 
   deps &&
-    deps.forEach((effectFn) => {
+    deps.forEach(effectFn => {
       // 如果当前副作用函数不是当前激活的副作用函数，才将其添加到effectsToRun中
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
@@ -64,13 +64,13 @@ function trigger(target, key) {
 
   // 将与ITERATE_KEY相关的副作用函数也添加到effectsToRun中
   iterateEffects &&
-    iterateEffects.forEach((effectFn) => {
+    iterateEffects.forEach(effectFn => {
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
       }
     });
 
-  effectsToRun.forEach((effect) => {
+  effectsToRun.forEach(effect => {
     if (effect.options.scheduler) {
       effect.options.scheduler(effect);
     } else {
@@ -79,7 +79,7 @@ function trigger(target, key) {
   });
 }
 
-const ITERATE_KEY = Symbol("");
+const ITERATE_KEY = Symbol('');
 
 const handler = {
   get(target, key, receiver) {
@@ -172,7 +172,7 @@ function flushJob() {
   isFlushing = true;
 
   p.then(() => {
-    jobQueue.forEach((job) => job());
+    jobQueue.forEach(job => job());
   }).finally(() => {
     isFlushing = false;
   });
@@ -186,18 +186,18 @@ function computed(getterOrOptions) {
     lazy: true,
     scheduler: () => {
       dirty = true;
-      trigger(obj, "value");
+      trigger(obj, 'value');
     },
   });
 
   const obj = {
     get value() {
       if (dirty) {
-        console.log("---obj.value---");
+        console.log('---obj.value---');
         value = effectFn();
         dirty = false;
       }
-      track(obj, "value");
+      track(obj, 'value');
       return value;
     },
   };

@@ -1,11 +1,11 @@
-const layer1 = document.querySelector("#layer1");
-const layer2 = document.querySelector("#layer2");
-const btn1 = document.querySelector("#btn1");
-const btn2 = document.querySelector("#btn2");
+const layer1 = document.querySelector('#layer1');
+const layer2 = document.querySelector('#layer2');
+const btn1 = document.querySelector('#btn1');
+const btn2 = document.querySelector('#btn2');
 
 const obj = {
   flag: true,
-  name: "张三",
+  name: '张三',
   age: 18,
 };
 
@@ -34,7 +34,6 @@ function track(target, key) {
 
   // 将上面deps 集合的内容挂载到activeEffect.deps
   activeEffect.deps.push(deps);
-
 }
 
 function trigger(target, key) {
@@ -53,7 +52,7 @@ function trigger(target, key) {
   const effectsToRun = new Set();
 
   deps &&
-    deps.forEach((effectFn) => {
+    deps.forEach(effectFn => {
       // 如果当前副作用函数不是当前激活的副作用函数，才将其添加到effectsToRun中
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
@@ -65,23 +64,22 @@ function trigger(target, key) {
 
   // 将与ITERATE_KEY相关的副作用函数也添加到effectsToRun中
   iterateEffects &&
-    iterateEffects.forEach((effectFn) => {
+    iterateEffects.forEach(effectFn => {
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
       }
     });
 
-  effectsToRun.forEach((effect) => { 
+  effectsToRun.forEach(effect => {
     if (effect.options.scheduler) {
       effect.options.scheduler(effect);
-    }
-    else { 
+    } else {
       effect();
     }
   });
 }
 
-const ITERATE_KEY = Symbol("");
+const ITERATE_KEY = Symbol('');
 
 const handler = {
   get(target, key, receiver) {
@@ -155,37 +153,35 @@ const jobQueue = new Set();
 
 const p = Promise.resolve();
 
-function flushJob() { 
-  if (isFlushing) { 
+function flushJob() {
+  if (isFlushing) {
     return;
   }
 
   isFlushing = true;
 
-  p.then(() => { 
-    jobQueue.forEach((job) => job());
-  })
-    .finally(() => { 
-      isFlushing = false;
-    })
+  p.then(() => {
+    jobQueue.forEach(job => job());
+  }).finally(() => {
+    isFlushing = false;
+  });
 }
 
+effect(
+  () => {
+    layer2.innerHTML = proxy.age;
+    console.log(proxy.age);
+  },
+  {
+    scheduler: effect => {
+      // setTimeout(effect, 0);
+      // effect();
 
-
-
-effect(() => {
-  layer2.innerHTML = proxy.age;
-  console.log(proxy.age);
-}, {
-  scheduler: (effect) => { 
-    // setTimeout(effect, 0);
-    // effect();
-
-    jobQueue.add(effect);
-    flushJob()
-  }
-});
-
+      jobQueue.add(effect);
+      flushJob();
+    },
+  },
+);
 
 proxy.age++;
 proxy.age++;
@@ -194,8 +190,6 @@ proxy.age++;
 proxy.age++;
 proxy.age++;
 
+console.log('结束了');
 
-
-console.log("结束了");
-
-console.log(jobQueue.size)
+console.log(jobQueue.size);

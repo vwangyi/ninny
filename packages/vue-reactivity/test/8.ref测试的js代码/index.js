@@ -1,17 +1,17 @@
 // 自定义守卫，`形参 is 类型`的语法结构
-const isObject = (val) => {
-  return val !== null && typeof val === "object";
+const isObject = val => {
+  return val !== null && typeof val === 'object';
 };
-const isString = (val) => {
-  return typeof val === "string";
+const isString = val => {
+  return typeof val === 'string';
 };
-const isFunction = (val) => {
-  return typeof val === "function";
+const isFunction = val => {
+  return typeof val === 'function';
 };
 // 空函数
 const NOOP = () => {};
 const isArray = Array.isArray;
-const isPromise = (val) => {
+const isPromise = val => {
   return isObject(val) && isFunction(val.then) && isFunction(val.catch);
 };
 // 通过Object.is来判断两个值是否相等,框架可以避免一些特殊情况
@@ -20,26 +20,26 @@ const isPromise = (val) => {
 const hasChanged = (value, oldValue) => {
   return !Object.is(value, oldValue);
 };
-const isSymbol = (val) => {
-  return typeof val === "symbol";
+const isSymbol = val => {
+  return typeof val === 'symbol';
 };
 const extend = Object.assign;
 // 判断一个key是否是一个合法的整数类型的字符串
-const isIntegerKey = (key) => {
+const isIntegerKey = key => {
   return (
     isString(key) && // 检查key是否是字符串
-    key !== "NaN" && // 确保key不是NaN字符串
-    key[0] !== "-" && // 确保key不是负数
-    "" + parseInt(key, 10) === key
+    key !== 'NaN' && // 确保key不是NaN字符串
+    key[0] !== '-' && // 确保key不是负数
+    '' + parseInt(key, 10) === key
   ); // 确保key是一个可以被转换为整数的合法字符串
 };
 const hasOwnProperty = Object.prototype.hasOwnProperty;
 const hasOwn = (
   val, // 判断的对象
-  key // 判断的key
+  key, // 判断的key
 ) => hasOwnProperty.call(val, key);
 
-const ITERATE_KEY$1 = Symbol("");
+const ITERATE_KEY$1 = Symbol('');
 function isEffect(fn) {
   return fn && fn._isEffect === true;
 }
@@ -88,18 +88,18 @@ function trigger(target, type, key, newValue, oldValue) {
   // 依次执行deps中的副作用函数
   // 为了避免无限循环，这里可以新建一个Set对象
   const effects = new Set();
-  const add = (effectsToAdd) => {
+  const add = effectsToAdd => {
     if (effectsToAdd) {
-      effectsToAdd.forEach((effect) => {
+      effectsToAdd.forEach(effect => {
         if (effect !== activeEffect) {
           effects.add(effect);
         }
       });
     }
   };
-  if (key === "length" && isArray(target)) {
+  if (key === 'length' && isArray(target)) {
     depsMap.forEach((dep, key) => {
-      if (key === "length" || key >= newValue) {
+      if (key === 'length' || key >= newValue) {
         add(dep);
       }
     });
@@ -113,17 +113,17 @@ function trigger(target, type, key, newValue, oldValue) {
     // DELETE 操作 会影响for...in循环迭代,需要触发更新
     // 注意 delete arr[1],只是设置数组的值为undefined，并不会触发数组长度的更新
     switch (type) {
-      case "ADD" /* TriggerOpTypes.ADD */:
+      case 'ADD' /* TriggerOpTypes.ADD */:
         // 如果不是数组，说明是需要迭代的对象
         if (!isArray(target)) {
           add(depsMap.get(ITERATE_KEY$1));
         }
         // key是一个整数类型的字符串,证明是数组，需要触发length属性
         else if (isIntegerKey(key)) {
-          add(depsMap.get("length"));
+          add(depsMap.get('length'));
         }
         break;
-      case "DELETE" /* TriggerOpTypes.DELETE */:
+      case 'DELETE' /* TriggerOpTypes.DELETE */:
         // 如果不是数组，说明是需要迭代的对象
         if (!isArray(target)) {
           add(depsMap.get(ITERATE_KEY$1));
@@ -131,7 +131,7 @@ function trigger(target, type, key, newValue, oldValue) {
         break;
     }
   }
-  effects.forEach((effect) => {
+  effects.forEach(effect => {
     if (effect.options.scheduler) {
       effect.options.scheduler(effect);
     } else {
@@ -196,15 +196,15 @@ function cleanup(effect) {
 }
 
 // 用来表示对象的"迭代依赖"标识
-const ITERATE_KEY = Symbol("");
+const ITERATE_KEY = Symbol('');
 const builtInSymbols = new Set(
   Object.getOwnPropertyNames(Symbol)
-    .map((key) => Symbol[key])
-    .filter(isSymbol)
+    .map(key => Symbol[key])
+    .filter(isSymbol),
 );
 // 通过对象存储改动之后的数组方法，进行统一管理
 const arrayInstrumentations = {};
-["includes", "indexOf", "lastIndexOf"].forEach((key) => {
+['includes', 'indexOf', 'lastIndexOf'].forEach(key => {
   // 首先获取原生方法的引用
   const method = Array.prototype[key];
   arrayInstrumentations[key] = function (...args) {
@@ -212,7 +212,7 @@ const arrayInstrumentations = {};
     const arr = toRaw(this);
     // 遍历当前数组的每个索引，通过track函数对数组索引进行依赖收集
     for (let i = 0, l = this.length; i < l; i++) {
-      track(arr, "GET" /* TrackOpTypes.GET */, i + "");
+      track(arr, 'GET' /* TrackOpTypes.GET */, i + '');
     }
     // 直接在原始对象中查找,使用原始数组和参数
     const res = method.apply(arr, args);
@@ -224,7 +224,7 @@ const arrayInstrumentations = {};
     }
   };
 });
-["push", "pop", "shift", "unshift", "splice"].forEach((key) => {
+['push', 'pop', 'shift', 'unshift', 'splice'].forEach(key => {
   // 获取到原生的方法
   const method = Array.prototype[key];
   arrayInstrumentations[key] = function (...args) {
@@ -236,12 +236,12 @@ const arrayInstrumentations = {};
 });
 function createGetter(isReadonly = false, shallow = false) {
   return function get(target, key, receiver) {
-    if (key === "__v_isReactive" /* ReactiveFlags.IS_REACTIVE */) {
+    if (key === '__v_isReactive' /* ReactiveFlags.IS_REACTIVE */) {
       return true;
-    } else if (key === "__v_isReadonly" /* ReactiveFlags.IS_READONLY */) {
+    } else if (key === '__v_isReadonly' /* ReactiveFlags.IS_READONLY */) {
       return isReadonly;
     } else if (
-      key === "__v_raw" /* ReactiveFlags.RAW */ && // 当代理对象访问__v_raw属性时，返回原始对象
+      key === '__v_raw' /* ReactiveFlags.RAW */ && // 当代理对象访问__v_raw属性时，返回原始对象
       receiver === (isReadonly ? readonlyMap : reactiveMap).get(target) // 确保请求原始对象的访问是代理对象发起的
     ) {
       return target;
@@ -253,13 +253,13 @@ function createGetter(isReadonly = false, shallow = false) {
     // 返回对象的相应属性值
     const result = Reflect.get(target, key, receiver);
     const keyIsSymbol = isSymbol(key);
-    if (keyIsSymbol ? builtInSymbols.has(key) : key === "__proto__") {
+    if (keyIsSymbol ? builtInSymbols.has(key) : key === '__proto__') {
       return result;
     }
     // todo: 收集依赖
     // 只有非只读的才会进行依赖收集
     if (!isReadonly) {
-      track(target, "GET" /* TrackOpTypes.GET */, key);
+      track(target, 'GET' /* TrackOpTypes.GET */, key);
     }
     // 如果只是浅层代理，直接返回结果
     if (shallow) {
@@ -289,10 +289,10 @@ function createSetter(shallow = false) {
     if (target === toRaw(receiver)) {
       if (!hadKey) {
         // ADD操作
-        trigger(target, "ADD" /* TriggerOpTypes.ADD */, key, value);
+        trigger(target, 'ADD' /* TriggerOpTypes.ADD */, key, value);
       } else if (hasChanged(value, oldValue)) {
         // SET操作
-        trigger(target, "SET" /* TriggerOpTypes.SET */, key, value, oldValue);
+        trigger(target, 'SET' /* TriggerOpTypes.SET */, key, value, oldValue);
       }
     }
     return result;
@@ -307,13 +307,13 @@ const shallowSet = /*#__PURE__*/ createSetter(true);
 
 function has(target, key) {
   // todo: 收集依赖
-  track(target, "HAS" /* TrackOpTypes.HAS */, key);
+  track(target, 'HAS' /* TrackOpTypes.HAS */, key);
   const result = Reflect.has(target, key);
   return result;
 }
 function ownKeys(target) {
   // 依赖收集
-  track(target, "ITERATE" /* TrackOpTypes.ITERATE */, ITERATE_KEY);
+  track(target, 'ITERATE' /* TrackOpTypes.ITERATE */, ITERATE_KEY);
   return Reflect.ownKeys(target);
 }
 function deleteProperty(target, key) {
@@ -323,7 +323,7 @@ function deleteProperty(target, key) {
   const result = Reflect.deleteProperty(target, key);
   // 对象有这个属性，并且删除成功，触发更新
   if (hadKey && result) {
-    trigger(target, "DELETE" /* TriggerOpTypes.DELETE */, key);
+    trigger(target, 'DELETE' /* TriggerOpTypes.DELETE */, key);
   }
   return result;
 }
@@ -339,14 +339,14 @@ const readonlyHandlers = {
   set(target, key) {
     console.warn(
       `Set operation on key "${String(key)}" failed: target is readonly.`,
-      target
+      target,
     );
     return true;
   },
   deleteProperty(target, key) {
     console.warn(
       `Delete operation on key "${String(key)}" failed: target is readonly.`,
-      target
+      target,
     );
     return true;
   },
@@ -372,8 +372,8 @@ function createReactiveObject(target, isReadonly, baseHandlers) {
   }
   // 判断是否是响应式对象
   if (
-    target["__v_raw" /* ReactiveFlags.RAW */] &&
-    target["__v_isReactive" /* ReactiveFlags.IS_REACTIVE */]
+    target['__v_raw' /* ReactiveFlags.RAW */] &&
+    target['__v_isReactive' /* ReactiveFlags.IS_REACTIVE */]
   ) {
     return target;
   }
@@ -382,7 +382,7 @@ function createReactiveObject(target, isReadonly, baseHandlers) {
   return proxy;
 }
 function reactive(target) {
-  if (target && target["__v_isReadonly" /* ReactiveFlags.IS_READONLY */]) {
+  if (target && target['__v_isReadonly' /* ReactiveFlags.IS_READONLY */]) {
     return target;
   }
   return createReactiveObject(target, false, mutableHandlers);
@@ -391,14 +391,14 @@ function readonly(target) {
   return createReactiveObject(target, true, readonlyHandlers);
 }
 function toRaw(observed) {
-  return observed["__v_raw" /* ReactiveFlags.RAW */] || observed;
+  return observed['__v_raw' /* ReactiveFlags.RAW */] || observed;
 }
 function shallowReactive(target) {
   return createReactiveObject(target, false, shallowReactiveHandlers);
 }
 
-const layer1 = document.querySelector("#layer1");
-const btn1 = document.querySelector("#btn1");
+const layer1 = document.querySelector('#layer1');
+const btn1 = document.querySelector('#btn1');
 
 // 1.传入的参数如果已经是一个ref？
 // 2.传入的参数可以是对象，也可以是原始值
@@ -412,30 +412,30 @@ function ref(value) {
   Object.defineProperty(wrapper, '__v_isRef', {
     value: true,
     writable: false,
-  })
+  });
 
   return reactive(wrapper);
 }
 
-function toRef(obj, key) { 
+function toRef(obj, key) {
   const wrapper = {
     get value() {
       return obj[key];
     },
     set value(newVal) {
       obj[key] = newVal;
-    }
+    },
   };
 
   Object.defineProperty(wrapper, '__v_isRef', {
     value: true,
     writable: false,
-  })
+  });
 
   return wrapper;
 }
 
-function toRefs(obj) { 
+function toRefs(obj) {
   const ret = {};
   for (const key in obj) {
     ret[key] = toRef(obj, key);
@@ -443,54 +443,50 @@ function toRefs(obj) {
   return ret;
 }
 
-
-function proxyRefs(target) { 
+function proxyRefs(target) {
   return new Proxy(target, {
     get(target, key, receiver) {
       const result = Reflect.get(target, key, receiver);
       return result.__v_isRef ? result.value : result;
     },
-    set(target, key, value, receiver) { 
+    set(target, key, value, receiver) {
       const oldValue = target[key];
       if (oldValue && oldValue.__v_isRef) {
         oldValue.value = value;
         return true;
-      }
-      else { 
+      } else {
         return Reflect.set(target, key, value, receiver);
       }
-    }
-  })
+    },
+  });
 }
-
 
 /**
  * const component = {
  *  setup(){
- * 
+ *
  *   const count = ref(1);
- * 
+ *
  *  return {
  *    count
  *  }
- * 
+ *
  * }
  */
 
 // const ref1 = ref(1);
 // const ref2 = reactive({value:1})
 
-// function fn() { 
+// function fn() {
 //   console.log("执行了函数fn");
 //   layer1.innerHTML = ref1.value;
 // }
 
 // effect(fn);
 
-// btn1.addEventListener("click", () => { 
+// btn1.addEventListener("click", () => {
 //   ref1.value++;
 // })
-
 
 // 响应丢失问题
 // const obj = {
@@ -505,15 +501,14 @@ function proxyRefs(target) {
 // const stateObj = reactive(obj);
 // let deObj = { ...stateObj }
 
-
 // const newObj = {
 //   name: {
-//     get value() { 
+//     get value() {
 //       return stateObj.name;
 //     }
 //   },
 //   age: {
-//     get value() { 
+//     get value() {
 //       return stateObj.age;
 //     }
 //   }
@@ -528,34 +523,33 @@ function proxyRefs(target) {
 
 // console.log(stateObj, deObj)
 
-// function fn() { 
+// function fn() {
 //   console.log("执行了函数fn");
 //   layer1.innerHTML = newObj.name.value;
 // }
 
 // effect(fn);
 
-// btn1.addEventListener("click", () => { 
+// btn1.addEventListener("click", () => {
 //   stateObj.name = "tom";
 // })
-
 
 // 自动脱ref的情况
 // ref帮我们处理了简单值处理和响应式丢失的问题，但是会带来新的问题
 // 我们访问的时候，必须要使用xxx.value
 // 如果在界面的代码中，还必须使用这种方式，那么就会很麻烦
 const obj = {
-  name: "jack",
+  name: 'jack',
   age: 18,
   addr: {
-    province: "四川",
-    city: "成都"
-  }
-}
+    province: '四川',
+    city: '成都',
+  },
+};
 const stateObj = reactive(obj);
 
 const newObj = { ...toRefs(stateObj) };
 const deNewObj = proxyRefs({ ...toRefs(stateObj) });
 
-console.log(deNewObj.name, deNewObj.age)
-console.log(newObj.name.value, newObj.age.value)
+console.log(deNewObj.name, deNewObj.age);
+console.log(newObj.name.value, newObj.age.value);

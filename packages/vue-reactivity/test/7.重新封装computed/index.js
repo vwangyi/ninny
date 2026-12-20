@@ -1,11 +1,11 @@
-const layer1 = document.querySelector("#layer1");
-const layer2 = document.querySelector("#layer2");
-const btn1 = document.querySelector("#btn1");
-const btn2 = document.querySelector("#btn2");
+const layer1 = document.querySelector('#layer1');
+const layer2 = document.querySelector('#layer2');
+const btn1 = document.querySelector('#btn1');
+const btn2 = document.querySelector('#btn2');
 
 const obj = {
-  firstName: "张",
-  lastName: "三",
+  firstName: '张',
+  lastName: '三',
 };
 
 const buckets = new WeakMap(); // 存储依赖
@@ -33,7 +33,6 @@ function track(target, key) {
 
   // 将上面deps 集合的内容挂载到activeEffect.deps
   activeEffect.deps.push(deps);
-
 }
 
 function trigger(target, key) {
@@ -52,7 +51,7 @@ function trigger(target, key) {
   const effectsToRun = new Set();
 
   deps &&
-    deps.forEach((effectFn) => {
+    deps.forEach(effectFn => {
       // 如果当前副作用函数不是当前激活的副作用函数，才将其添加到effectsToRun中
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
@@ -64,23 +63,22 @@ function trigger(target, key) {
 
   // 将与ITERATE_KEY相关的副作用函数也添加到effectsToRun中
   iterateEffects &&
-    iterateEffects.forEach((effectFn) => {
+    iterateEffects.forEach(effectFn => {
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
       }
     });
 
-  effectsToRun.forEach((effect) => { 
+  effectsToRun.forEach(effect => {
     if (effect.options.scheduler) {
       effect.options.scheduler(effect);
-    }
-    else { 
+    } else {
       effect();
     }
   });
 }
 
-const ITERATE_KEY = Symbol("");
+const ITERATE_KEY = Symbol('');
 
 const handler = {
   get(target, key, receiver) {
@@ -139,13 +137,12 @@ function effect(fn, options = {}) {
   effectFn.deps = [];
 
   // 只有非lazy的情况，才会立即执行副作用函数
-  if (!options.lazy) { 
+  if (!options.lazy) {
     effectFn();
   }
 
   // 将副作用函数作为返回值返回
   return effectFn;
-  
 }
 
 function cleanup(effect) {
@@ -166,36 +163,35 @@ const jobQueue = new Set();
 
 const p = Promise.resolve();
 
-function flushJob() { 
-  if (isFlushing) { 
+function flushJob() {
+  if (isFlushing) {
     return;
   }
 
   isFlushing = true;
 
-  p.then(() => { 
-    jobQueue.forEach((job) => job());
-  })
-    .finally(() => { 
-      isFlushing = false;
-    })
+  p.then(() => {
+    jobQueue.forEach(job => job());
+  }).finally(() => {
+    isFlushing = false;
+  });
 }
 
-// function computed(getterOrOptions) { 
+// function computed(getterOrOptions) {
 //   let value;
 //   // dirty标志，用来标识是否需要重新计算，初始值为true，表示需要重新计算
 //   let dirty = true;
 //   const effectFn = effect(getterOrOptions, {
 //     lazy: true,
-//     scheduler: () => { 
+//     scheduler: () => {
 //       dirty = true;
 //       trigger(obj, "value");
 //     }
 //   })
 
 //   const obj = {
-//     get value() { 
-//       if (dirty) { 
+//     get value() {
+//       if (dirty) {
 //         console.log("---obj.value---");
 //         value = effectFn();
 //         dirty = false;
@@ -208,86 +204,82 @@ function flushJob() {
 //   return obj
 // }
 
-const isFunction = (val) => { 
-  return typeof val === 'function'
-}
+const isFunction = val => {
+  return typeof val === 'function';
+};
 
-const NOOP = () => { }
+const NOOP = () => {};
 
-
-function computed(getterOrOptions) { 
+function computed(getterOrOptions) {
   let getter;
   let setter;
 
   if (isFunction(getterOrOptions)) {
     getter = getterOrOptions;
-    setter = NOOP
-  }
-  else { 
+    setter = NOOP;
+  } else {
     getter = getterOrOptions.get;
     setter = getterOrOptions.set;
   }
 
-  return new ComputedRefImpl(getter, setter)
+  return new ComputedRefImpl(getter, setter);
 }
 
-class ComputedRefImpl { 
+class ComputedRefImpl {
   _value;
   _dirty = true;
   effect;
   _setter;
 
-  constructor(getter, _setter) { 
+  constructor(getter, _setter) {
     this._setter = _setter;
     this.effect = effect(getter, {
       lazy: true,
-      scheduler: () => { 
-        if (!this._dirty) { 
+      scheduler: () => {
+        if (!this._dirty) {
           this._dirty = true;
-          trigger(this, "value");
+          trigger(this, 'value');
         }
-      }
-    })
+      },
+    });
   }
 
-  get value() { 
-    if (this._dirty) { 
+  get value() {
+    if (this._dirty) {
       this._value = this.effect();
       this._dirty = false;
     }
 
-    track(this, "value");
+    track(this, 'value');
     return this._value;
   }
 
-  set value(newValue) { 
+  set value(newValue) {
     this._setter(newValue);
   }
 }
 
 const res = computed({
-  get() { 
+  get() {
     return proxy.firstName + proxy.lastName;
   },
-  set(val) { 
-    const names = val.split("");
+  set(val) {
+    const names = val.split('');
     proxy.firstName = names[0];
     proxy.lastName = names[1];
-  }
-})
+  },
+});
 
-effect(() => { 
+effect(() => {
   layer1.innerHTML = res.value;
-  layer2.innerHTML = proxy.firstName + "---" + proxy.lastName;
-})
+  layer2.innerHTML = proxy.firstName + '---' + proxy.lastName;
+});
 
-btn1.addEventListener("click", () => { 
-  proxy.firstName = "李";
-  proxy.lastName = "四";
-})
+btn1.addEventListener('click', () => {
+  proxy.firstName = '李';
+  proxy.lastName = '四';
+});
 
-btn2.addEventListener("click", () => { 
-  res.value = "王五";
-})
-
-
+btn2.addEventListener('click', () => {
+  res.value = '王五';
+});

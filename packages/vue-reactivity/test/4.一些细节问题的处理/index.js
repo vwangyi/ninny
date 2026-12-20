@@ -1,11 +1,11 @@
-const layer1 = document.querySelector("#layer1");
-const layer2 = document.querySelector("#layer2");
-const btn1 = document.querySelector("#btn1");
-const btn2 = document.querySelector("#btn2");
+const layer1 = document.querySelector('#layer1');
+const layer2 = document.querySelector('#layer2');
+const btn1 = document.querySelector('#btn1');
+const btn2 = document.querySelector('#btn2');
 
 const obj = {
   flag: true,
-  name: "张三",
+  name: '张三',
   age: 18,
 };
 
@@ -55,29 +55,29 @@ function trigger(target, key) {
   const effectsToRun = new Set();
 
   deps &&
-    deps.forEach((effectFn) => {
+    deps.forEach(effectFn => {
       // 如果当前副作用函数不是当前激活的副作用函数，才将其添加到effectsToRun中
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
       }
     });
-  
+
   // 取得与ITERATE_KEY相关的副作用函数
   const iterateEffects = depsMap.get(ITERATE_KEY);
 
   // 将与ITERATE_KEY相关的副作用函数也添加到effectsToRun中
   iterateEffects &&
-    iterateEffects.forEach((effectFn) => { 
+    iterateEffects.forEach(effectFn => {
       if (effectFn !== activeEffect) {
         effectsToRun.add(effectFn);
       }
-    })
+    });
 
-  effectsToRun.forEach((effect) => effect());
+  effectsToRun.forEach(effect => effect());
   console.log(`触发更新 trigger---${String(key)}`);
 }
 
-const ITERATE_KEY = Symbol("");
+const ITERATE_KEY = Symbol('');
 
 const handler = {
   get(target, key, receiver) {
@@ -92,7 +92,7 @@ const handler = {
     return result;
   },
   ownKeys(target) {
-    console.log("---ownKeys---");
+    console.log('---ownKeys---');
     track(target, ITERATE_KEY);
     return Reflect.ownKeys(target);
   },
@@ -153,8 +153,6 @@ function cleanup(effect) {
 //   layer1.innerHTML = proxy.name;
 // })
 
-
-
 // btn1.addEventListener('click', () => {
 //   proxy.name = '李四';
 // })
@@ -170,10 +168,10 @@ function cleanup(effect) {
 // })
 
 effect(() => {
-  console.log("---触发---");
+  console.log('---触发---');
   for (const key in proxy) {
     console.log(key);
   }
 });
 
-proxy.bar = "bar"
+proxy.bar = 'bar';
