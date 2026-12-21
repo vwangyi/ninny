@@ -1,7 +1,7 @@
 {
   "name": "app-micro-vue",
-  "version": "1.0.0",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "webpack serve --mode development",

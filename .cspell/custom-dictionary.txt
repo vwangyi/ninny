@@ -20,6 +20,7 @@ echarts
 edcf
 elpis
 Emscripten
+esbuild
 Fenwick
 framwork
 fuxuankuang
@@ -52,6 +53,7 @@ nuxt
 Nuxt
 nvcwyjuvtjugcjjh
 onepiece
+onwarn
 OTSU
 persistedstate
 pids
