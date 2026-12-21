@@ -394,3 +394,9 @@ export { reactive } from './reactive';
 export { effect } from './effect';
 export { computed } from './computed';
 export { ref, isRef } from './ref';
+
+// 实现
+// import { ref, shallowRef } from './ref';
+// import { reactive, shallowReactive } from './reactive';
+// import { readonly, shallowReadonly } from './readonly';
+// import { computed } from './computed';

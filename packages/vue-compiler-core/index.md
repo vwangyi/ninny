@@ -1,47 +1,64 @@
-vue 采用 声明式 而不是命令式
+虚拟dom 是 用js对象描述dom。比如 标签名 属性 标签体是什么
 
-采用 虚拟dom
+DSL语言 vue的template就是DSL
+GPL语言 就是js语言
 
-虚拟dom就是用js对象来描述dom。
+1. 模版 经过 词法分析 语法分析 得到 模版抽象语法树
+2. 模板AST 得到 js ast
+3. js AST 得到 render函数
 
-运行时态 编译时态
+```js
+const templateAST = parse(template);
+const jsAST = transfrom(templateAST);
+const render = generate(jsAST);
+```
 
-模版编译原理 把template编译为 虚拟dom ，
-虚拟dom 转为 真实dom
+数据响应式是 数据和函数的关联。
+数据是响应式数据，比如 ref reactive props 。
+函数是被监控的函数 比如 模版的render函数 watchEffect watch的第一个参数getter computed的getter。 vue2是Watcher vue3是effect
+关联就是指 被监控的函数中需要读取响应式数据的某个属性 这就产生了关联，当响应式数据被修改 被监控的函数就会重新运行。
 
-源码4大核心：
-响应式系统 reactivity
-运行时 runtime-core runtime-dom runtime-test
-编译时 compiler-core compiler-dom compiler-sfc compiler-ssr
-服务端渲染 server-renderer
+所以 ref 需要.value
 
-vue的设计理念是什么
+```js
+function useDouble(props, propName) {
+  const res = compute(() => props[propName] * 2);
+  return res;
+}
+const data = useDouble(props, 'count');
+```
 
-响应式系统是 视图和数据的关联。
+readonly shallowReadonly shallowRef() / shallowReactive()
+toRef() / toRefs()
+customRef
+toRef() / toRefs()：用于保持响应性地解构响应式对象。直接解构 reactive() 对象会丢失响应性，而 toRefs() 可以将对象的每个属性转换为 ref，确保解构后依然保持与源对象的响应连接。toRef() 则用于为单个属性创建 ref。
 
-数据 和 函数的关联
+unref() / isRef()：unref() 是一个语法糖，如果传入的是 ref 则返回其 .value，否则返回原值。isRef() 用于判断一个值是否为 ref 对象。
 
-函数 和 函数运行中用到的数据 的关联。
+customRef()：创建一个自定义的 ref，允许你显式地控制其依赖追踪和触发更新的行为，常用于实现防抖/节流等高级功能。
 
-函数和数据的关联
+triggerRef()：手动触发与 shallowRef 关联的副作用，用于在浅层 ref 的内部属性变更后强制更新。
 
-数据 和 依赖数据的函数的关联
+data()
+setup()
 
-v2用 defineProperty v3 用proxy 对数据进行监听
-数据找到函数 通过《依赖收集 派发更新》
+---
 
-纯函数 和 副作用函数
+readonly() / shallowReadonly()
+ref / shallowRef() /
+reactive / shallowReactive
+computed
 
-纯函数是
-1 确定性：相同的输入 永远返回 相同的输出
-2 无副作用：函数执行不会影响外部 也不依赖外部状态
-副作用函数（非纯函数）不是纯函数一定是副作用函数
+toRef() / toRefs()
+unref() / isRef()
+triggerRef()
+customRef()
 
-操作 Proxy
-操作 Object.defineProperty
+porps
+data()
+setup()
+---
 
-ecma文档 [[Get]] [[Set]] 原生对象 益智对象
-
-总结：响应式是 函数和数据的关联。v2用 defineProperty实现 v3用proxy实现。
-依赖收集 派发更新
-手写代码 mini版
+模版 render 函数
+watch的第一个参数getter函数，注意watch的第二个参数回调不是被监控的函数 只是一个通知调用的函数，当第一个参数执行就会调用第二个参数回调
+数组的方法
