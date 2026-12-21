@@ -14,11 +14,13 @@ const render = generate(jsAST);
 ```
 
 数据响应式是 数据和函数的关联。
-数据是响应式数据，比如 ref reactive props 。
+数据是响应式数据，比如 ref reactive props data函数。
 函数是被监控的函数 比如 模版的render函数 watchEffect watch的第一个参数getter computed的getter。 vue2是Watcher vue3是effect
 关联就是指 被监控的函数中需要读取响应式数据的某个属性 这就产生了关联，当响应式数据被修改 被监控的函数就会重新运行。
 
 所以 ref 需要.value
+
+实现原理是 依赖收集 派发更新 defineProperty Proxy
 
 ```js
 function useDouble(props, propName) {
