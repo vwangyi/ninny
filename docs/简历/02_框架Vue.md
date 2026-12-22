@@ -154,6 +154,71 @@ Suspense：异步组件加载的占位与错误处理
 
 ## 响应式系统
 
+- 底层原理 用了什么设计模式
+  优缺点：defineProperty缺点  针对 单个属性的监听
+  Proxy 的好处proxy是针对整个对象监听，可以解决defineProperty的所有缺点
+  观察者模式和 发布订阅模式
+  观察者模式和 发布订阅模式的区别
+
+defineProperty 的缺点：
+1 只是针对单个属性监听
+2 后续追加的属性 不支持监听
+3 影响原数组方法修改 也不支持监听, 需要重写数组修改自身的方法
+
+getter：当读取数据时，记录是哪些函数读取数据
+setter：当修改数据时，就调用之前记录的函数。
+
+响应式数据 需要引出 观察者模式和 发布订阅模式的区别
+
+- Watcher 和 Dep 是多对多吗？ 是的。一个 Watcher 对应多个 Dep（一个组件用到了多个响应式属性），一个 Dep 也对应多个 Watcher（一个属性被多个组件使用）。
+- Vue 2 为什么不能检测数组索引修改？ defineProperty 可以监听索引，但出于性能考虑 Vue 没做。因为数组可能很大，监听每个索引成本高，所以只 hack 了 7 个变异方法。
+- Vue 3 的 Proxy 有什么缺点？ 无法兼容 IE，且不能直接代理原始值（如 ref 就是为了解决这个问题）。
+- nextTick 和响应式有什么关系？ Vue 的更新是异步批量的。数据变化后不会立即更新 DOM，而是把 Watcher 放入队列，nextTick 的回调会在队列清空、DOM 更新后执行。
+
+## 数据响应式
+
+数据响应式是 数据和函数的关联。
+数据是响应式数据，比如 ref reactive props data()函数。
+函数是被监控的函数 比如 模版的render函数 watchEffect watch的第一个参数getter computed的getter。 vue2是Watcher vue3是effect
+关联就是指 被监控的函数中需要读取响应式数据的某个属性 这就产生了关联，当响应式数据被修改 被监控的函数就会重新运行。
+
+实现原理是 依赖收集 派发更新 defineProperty Proxy
+
+readonly shallowReadonly shallowRef() / shallowReactive()
+toRef() / toRefs()
+customRef
+toRef() / toRefs()：用于保持响应性地解构响应式对象。直接解构 reactive() 对象会丢失响应性，而 toRefs() 可以将对象的每个属性转换为 ref，确保解构后依然保持与源对象的响应连接。toRef() 则用于为单个属性创建 ref。
+
+unref() / isRef()：unref() 是一个语法糖，如果传入的是 ref 则返回其 .value，否则返回原值。isRef() 用于判断一个值是否为 ref 对象。
+
+customRef()：创建一个自定义的 ref，允许你显式地控制其依赖追踪和触发更新的行为，常用于实现防抖/节流等高级功能。
+
+triggerRef()：手动触发与 shallowRef 关联的副作用，用于在浅层 ref 的内部属性变更后强制更新。
+
+data()
+setup()
+
+---
+
+readonly() / shallowReadonly()
+ref / shallowRef() /
+reactive / shallowReactive
+computed
+
+toRef() / toRefs()
+unref() / isRef()
+triggerRef()
+customRef()
+
+porps
+data()
+setup()
+---
+
+模版 render 函数
+watch的第一个参数getter函数，注意watch的第二个参数回调不是被监控的函数 只是一个通知调用的函数，当第一个参数执行就会调用第二个参数回调
+数组的方法
+
 ## 模版编译原理
 
 ## 运行时 编译时
