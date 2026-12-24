@@ -15,8 +15,6 @@ const navBarRef = useTemplateRef('navBarRef');
 onMounted(() => {
   document.title = 'Google';
   searchStore.updateLinks();
-
-  console.log('navBarRef', navBarRef.value!.getData());
 });
 
 function handleEnter() {
@@ -28,22 +26,7 @@ const a = ref('bj');
 
 <template>
   <div class="search">
-    {{ a }}
-    <!-- <input
-      v-model="a"
-      type="text"
-    /> -->
-    <select
-      id="city"
-      v-model="a"
-      name="city"
-    >
-      <option value="">请选择城市</option>
-      <option value="bj">北京</option>
-      <option value="sh">上海</option>
-      <option value="gz">广州</option>
-    </select>
-    <NavBar ref="navBarRef" />
+    <!-- <NavBar ref="navBarRef" /> -->
     <div
       class="content"
       :style="{}"
@@ -75,6 +58,6 @@ const a = ref('bj');
   height: auto;
   margin-bottom: 0; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
   margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.2));
-  background-color: v-bind('bgc().backgroundColor');
+  /* background-color: v-bind('bgc().backgroundColor'); */
 }
 </style>
