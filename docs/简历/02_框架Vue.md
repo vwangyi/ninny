@@ -17,7 +17,7 @@
 
 ### 组件通信相关
 
-### 组件相关
+### 内置组件
 
 1. 异步组件
 
@@ -216,7 +216,12 @@ watch中的回调函数会在依赖数据变化时立即被触发，不会像com
 
 ## watch 和 watchEffect区别
 
-## toRef和toRefs
+## toRef 和 toRefs
+
+toRef() 和 toRefs() 可以继续保持原响应式。比如 传入props 。传入 解构的reactive()
+toRef() / toRefs()：用于保持响应性地解构响应式对象。直接解构 reactive() 对象会丢失响应性，而
+toRefs() 直接传对象
+toRef() 是 第一个参数传对象，第二个参数传对象的某个属性
 
 toRef和toRefs 包裹 props。可以保持props的响应式链接， 而用 ref包裹props 是重新创建一个响应式 和之前的props断开链接
 
@@ -245,38 +250,19 @@ const { name, style } = useWatchHistory(props);
 • ❌ 不能传基本类型（数字、字符串），会报错
 面试一句话
 
-## toValue()
-
-toValue可以把 ref的.value 和 getter 的return 的值取出来。
-
-缺点是 丢失响应式
-
-toValue() 若参数是ref或getter就拿到值， 否则原样返回
-
-## isRef
-
-isRef 判断是不是ref
-
-## unref
-
-unref是 会丢失响应式 ，把ref的 .value取出来 ,如果不是ref 就把值原样取出。
-
-toValue 和 unref 有什么区别
-
-## isRef / unref / customRef
+## isRef / unref / toValue
 
 isRef() 用于判断一个值是否为 ref 对象。
 unref()是 如果传入的是 ref 则返回.value，否则返回原值，返回值会丢失响应式。
+toValue 和 unref 有什么区别
+unref 和 toValve区别是 传getter时 tovalve是getter的值 unref是函数本身。都会丢失响应式
+
+## customRef / triggerRef
 
 customRef()：创建一个自定义的 ref，允许你显式地控制其依赖追踪和触发更新的行为，常用于实现防抖/节流等高级功能。
 
 shallowXxx 是浅监听 优化性能。shallowReadonly shallowRef() / shallowReactive()
 triggerRef()：手动触发与 shallowRef 关联的副作用，用于在浅层 ref 的内部属性变更后强制更新。
-
-toRef() 和 toRefs() 可以继续保持原响应式。比如 传入props 。传入 解构的reactive()
-toRef() / toRefs()：用于保持响应性地解构响应式对象。直接解构 reactive() 对象会丢失响应性，而
-toRefs() 直接传对象
-toRef() 是 第一个参数传对象，第二个参数传对象的某个属性
 
 ## watch第二个参数回调
 
@@ -431,8 +417,6 @@ v-bind="$attrs"
 
 const attrs = useAttrs()
 
-## v-on 和 emit
-
 ## 插槽
 
 给 slot标签传 v-bind 则是 在 template上 #名字="scoped接收"
@@ -454,9 +438,7 @@ const attrs = useAttrs()
 
 ## 依赖注入 provide inject
 
-provide 是提供依赖， inject 是注入并接收依赖。
-provide 是提供依赖， inject 是注入并接收依赖。
-应用场景 可以封装 隔代的父子组件
+provide 是提供依赖， inject 是注入并接收依赖。应用场景 可以封装 隔代的父子组件
 
 ```js
 provide(/* key */ 'message', /* value */ 'hello!');
