@@ -189,3 +189,54 @@ export function bgc() {
   const a = Math.random(); // 0 ~ 1
   return { backgroundColor: `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})` };
 }
+
+/**
+ * 16进制颜色转 rgba
+ * 支持 #RGB / #RGBA / #RRGGBB / #RRGGBBAA（# 可省略）
+ * @param {string} hex
+ * @returns {string} 如 "rgba(220, 53, 69, 1)"
+ * @
+ * console.log(hexToRgba('#DC3545'));      // rgba(220, 53, 69, 1)
+    console.log(hexToRgba('#DC3545FF'));    // rgba(220, 53, 69, 1)
+    console.log(hexToRgba('#DC354580'));    // rgba(220, 53, 69, 0.502)
+    console.log(hexToRgba('#F00'));         // rgba(255, 0, 0, 1)
+    console.log(hexToRgba('#F008'));        // rgba(255, 0, 0, 0.533)
+    console.log(hexToRgba('00B299'));       // rgba(0, 178, 153, 1)
+ */
+export function hexToRgba(hex: unknown): string {
+  if (typeof hex !== 'string') throw new TypeError('hex must be a string');
+
+  // 去掉 # 和空白
+  let h = hex.trim().replace(/^#/, '');
+
+  // 校验长度
+  if (![3, 4, 6, 8].includes(h.length)) {
+    throw new Error(`Invalid hex color: ${hex}`);
+  }
+  // 校验字符
+  if (!/^[0-9a-fA-F]+$/.test(h)) {
+    throw new Error(`Invalid hex color: ${hex}`);
+  }
+
+  // 3/4 位简写展开为 6/8 位
+  if (h.length === 3 || h.length === 4) {
+    h = h
+      .split('')
+      .map(c => c + c)
+      .join('');
+  }
+
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+
+  // 无 alpha 时默认为 1
+  let a = 1;
+  if (h.length === 8) {
+    a = parseInt(h.slice(6, 8), 16) / 255;
+    // 保留最多 3 位小数，去掉多余 0
+    a = Math.round(a * 1000) / 1000;
+  }
+
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
