@@ -195,13 +195,13 @@ export function bgc() {
  * 支持 #RGB / #RGBA / #RRGGBB / #RRGGBBAA（# 可省略）
  * @param {string} hex
  * @returns {string} 如 "rgba(220, 53, 69, 1)"
- * @
- * console.log(hexToRgba('#DC3545'));      // rgba(220, 53, 69, 1)
-    console.log(hexToRgba('#DC3545FF'));    // rgba(220, 53, 69, 1)
-    console.log(hexToRgba('#DC354580'));    // rgba(220, 53, 69, 0.502)
-    console.log(hexToRgba('#F00'));         // rgba(255, 0, 0, 1)
-    console.log(hexToRgba('#F008'));        // rgba(255, 0, 0, 0.533)
-    console.log(hexToRgba('00B299'));       // rgba(0, 178, 153, 1)
+ * @example
+ * hexToRgba('#DC3545')
+ * hexToRgba('#DC3545FF')
+ * hexToRgba('#DC354580')
+ * hexToRgba('#F00')
+ * hexToRgba('#F008')
+ * hexToRgba('00B299')
  */
 export function hexToRgba(hex: unknown): string {
   if (typeof hex !== 'string') throw new TypeError('hex must be a string');
