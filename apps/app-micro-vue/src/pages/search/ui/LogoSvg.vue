@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import GoogleSvg from './google-svg.svg';
+import searchLogo from './search.svg';
 import { bgc } from '@ninny/utils';
 </script>
 <template>
@@ -9,7 +10,7 @@ import { bgc } from '@ninny/utils';
   >
     <div class="img">
       <img
-        :src="GoogleSvg"
+        :src="searchLogo"
         alt="google"
       />
     </div>

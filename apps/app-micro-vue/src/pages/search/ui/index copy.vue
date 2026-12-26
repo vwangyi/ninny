@@ -480,7 +480,7 @@ const columns = [
 onMounted(() => {
   document.title = 'Google';
   console.log('google', gSvg);
-  setFavicon(gSvg);
+  // setFavicon(gSvg);
   searchStore.init();
 });
 
