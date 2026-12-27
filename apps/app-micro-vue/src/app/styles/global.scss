@@ -4,3 +4,11 @@
   -ms-user-select: none; /* IE10+, 旧版 Edge */
   user-select: none; /* 标准写法，放最后 */
 }
+
+.ellipsis {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box !important;
+}

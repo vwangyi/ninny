@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import NavBar from './NavBar.vue';
+import { setFavicon, setEmojiFavicon } from '@ninny/utils';
+import Logo from './logo.svg';
 import HInput from './h-input.vue';
 import SearchBox from './SearchBox.vue';
+import Tiles from './tiles.vue';
 import LogoSvg from './LogoSvg.vue';
 import { ref, onMounted, useTemplateRef } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
@@ -13,10 +16,9 @@ const searchStore = useSearchStore();
 const navBarRef = useTemplateRef('navBarRef');
 
 onMounted(() => {
-  document.title = 'Google';
+  document.title = 'Search';
+  setFavicon(Logo);
   searchStore.updateLinks();
-
-  console.log('navBarRef', navBarRef.value!.getData());
 });
 
 function handleEnter() {
@@ -24,26 +26,22 @@ function handleEnter() {
   searchStore.updateKeyword('');
 }
 const a = ref('bj');
+
+const data = ref([
+  { title: '简历', path: '/resume' },
+  { title: '消息', path: '/messages' },
+  { title: '游戏', path: '/games' },
+  { title: '商城', path: '/store' },
+  { title: '代办', path: '/tasks' },
+  // { title: '登录', path: '/login' },
+  { title: '后台', path: '/admin' },
+  { title: 'ERP', path: '/erp' },
+  { title: '柜面', path: '/teller' },
+]);
 </script>
 
 <template>
   <div class="search">
-    {{ a }}
-    <!-- <input
-      v-model="a"
-      type="text"
-    /> -->
-    <select
-      id="city"
-      v-model="a"
-      name="city"
-    >
-      <option value="">请选择城市</option>
-      <option value="bj">北京</option>
-      <option value="sh">上海</option>
-      <option value="gz">广州</option>
-    </select>
-    <NavBar ref="navBarRef" />
     <div
       class="content"
       :style="{}"
@@ -55,6 +53,7 @@ const a = ref('bj');
         @handle-enter="handleEnter"
       />
     </div>
+    <Tiles :list="data"></Tiles>
   </div>
 </template>
 
@@ -73,8 +72,8 @@ const a = ref('bj');
 .content {
   width: 100%;
   height: auto;
-  margin-bottom: 0; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
+  margin-bottom: 40px; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
   margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.2));
-  background-color: v-bind('bgc().backgroundColor');
+  /* background-color: v-bind('bgc().backgroundColor'); */
 }
 </style>

@@ -37,11 +37,6 @@ const ignores = [
   'docs/other',
   '**/.nuxt/**',
   '**/.vitepress/cache/',
-  // 'apps/new-world/*',
-  // 'app/s/all-blue/*',
-  // 'scripts',
-  // 'packages/*',
-  // 'apps/*' // 注意: 不能全局忽略 'apps/*'，否则下方 all-blue / new-world 的规则块永远不会生效
 ];
 
 // ============ 基础规则 ============
