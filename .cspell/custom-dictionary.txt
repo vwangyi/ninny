@@ -31,6 +31,7 @@ hardline
 iconfont
 icss
 ICSS
+importmap
 imread
 imshow
 iqiyi

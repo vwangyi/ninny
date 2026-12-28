@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+    <button id="btn">click</button>
+    <div id="app"></div>
+    <script type="module">
+        // import { reactive, ref, effect, computed, watch } from 'vue'
+        import { reactive, ref, effect, computed, watch } from './index.js'
+
+
+        const app = document.getElementById('app')
+        const btn = document.getElementById('btn')
+
+        const state = reactive({ value: 1 })
+        const double = computed(() => {
+            console.log('computed')
+            return state.value * 2
+        })
+        effect(() => {
+            console.log('effect', double.value)
+            app.textContent = `state=${state.value}, double=${double.value}`
+        })
+        watch(() => state.value, (n, o) => {
+            console.log(`watch: ${o} -> ${n}`)
+            // app.textContent = n
+        })
+
+        btn.addEventListener('click', () => {
+            state.value++;
+            console.log('state.value: ', state.value)
+        })
+
+
+
+        // 情况1: 传入 嵌套的对象， 需要递归支持响应式
+        // 情况2: 用 in 判断存不存在 而不是 . , 需要在 get set 基础上 新增 has
+
+
+        // 1； 传入不是对象 直接返回 isObject
+        // 2: 传入的已经代理过的对象，直接返回
+        // 3 ：传入的已经是响应式对象，直接返回
+        // 4: 传入对象有 get () {} 还访问了this ，需要receiver 处理this
+
+        // Map 和  WeakMap 区别： 1键的类型 2 垃圾回收 3 枚举性 
+    </script>
+</body>
+
+</html>

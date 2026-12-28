@@ -100,7 +100,6 @@ function trigger(target, key) {
   if (!depsMap) return;
   const dep = depsMap.get(key);
   if (!dep) return;
-  console.log('trigger', key, 'effects count=', dep.size);
   const effects = new Set(dep);
   effects.forEach(effect => {
     if (effect.scheduler) effect.scheduler();
@@ -137,7 +136,7 @@ export function reactive(obj) {
   return new Proxy(obj, {
     get(target, key, receiver) {
       track(target, key);
-      const res = Reflect.get(target, key, receiver);
+      const res = Reflect.get(target, key, receiver) || target[key]; // target[key] 也行 最好用Reflect
       return typeof res === 'object' && res !== null ? reactive(res) : res;
     },
     set(target, key, val, receiver) {
@@ -156,21 +155,10 @@ export function ref(value) {
 export function computed(getter) {
   let value;
   let dirty = true;
-
-  const runner = effect(getter, {
-    lazy: true,
-    scheduler() {
-      console.log('computed scheduler, dirty=', dirty);
-      if (!dirty) {
-        dirty = true;
-        trigger(obj, 'value');
-      }
-    },
-  });
+  let runner;
 
   const obj = {
     get value() {
-      console.log('get value, dirty=', dirty, 'activeEffect=', !!activeEffect);
       if (dirty) {
         value = runner();
         dirty = false;
@@ -179,6 +167,16 @@ export function computed(getter) {
       return value;
     },
   };
+  runner = effect(getter, {
+    lazy: true,
+    scheduler() {
+      if (!dirty) {
+        dirty = true;
+        trigger(obj, 'value');
+      }
+    },
+  });
+
   return obj;
 }
 
@@ -199,18 +197,18 @@ export function watch(source, cb) {
   }
 
   let oldValue;
+  const runner = effect(getter, {
+    lazy: true,
+    scheduler: job,
+  });
 
-  const job = () => {
+  function job() {
     const newValue = runner();
     if (newValue !== oldValue) {
       cb(newValue, oldValue);
       oldValue = newValue;
     }
-  };
-  const runner = effect(getter, {
-    lazy: true,
-    scheduler: job,
-  });
+  }
 
   oldValue = runner();
 }
