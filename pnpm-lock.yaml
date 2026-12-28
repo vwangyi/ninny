@@ -560,6 +560,40 @@ importers:
         specifier: ^15.11.1
         version: 15.11.1(@vue/compiler-sfc@3.5.48)(css-loader@7.1.5(webpack@5.114.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(webpack-cli@6.0.1)))(handlebars@4.7.10)(lodash@4.18.1)(prettier@3.10.3)(webpack@5.114.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(webpack-cli@6.0.1))
 
+  apps/app-micro-web:
+    dependencies:
+      jquery:
+        specifier: ^4.0.0
+        version: 4.1.0
+    devDependencies:
+      '@types/jquery':
+        specifier: ^4.0.1
+        version: 4.0.1
+      '@types/node':
+        specifier: ^25.9.5
+        version: 25.9.13
+      fork-ts-checker-webpack-plugin:
+        specifier: ^9.1.0
+        version: 9.2.4(typescript@5.9.3)(webpack@5.114.1)
+      html-webpack-plugin:
+        specifier: ^5.6.8
+        version: 5.6.8(webpack@5.114.1)
+      ts-loader:
+        specifier: ^9.6.2
+        version: 9.6.2(loader-utils@3.3.1)(typescript@5.9.3)(webpack@5.114.1)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      webpack:
+        specifier: ^5.111.1
+        version: 5.114.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack-cli:
+        specifier: ^7.2.3
+        version: 7.3.3(js-yaml@5.6.1)(json5@2.2.3)(webpack-bundle-analyzer@5.4.3)(webpack-dev-server@6.4.1)(webpack@5.114.1)
+      webpack-dev-server:
+        specifier: ^6.0.0
+        version: 6.4.1(webpack-cli@7.3.3)(webpack@5.114.1)
+
   apps/app-node-nest:
     dependencies:
       '@nestjs/common':
@@ -699,40 +733,6 @@ importers:
         specifier: ^4.2.0
         version: 4.2.0
 
-  apps/app-web:
-    dependencies:
-      jquery:
-        specifier: ^4.0.0
-        version: 4.1.0
-    devDependencies:
-      '@types/jquery':
-        specifier: ^4.0.1
-        version: 4.0.1
-      '@types/node':
-        specifier: ^25.9.5
-        version: 25.9.13
-      fork-ts-checker-webpack-plugin:
-        specifier: ^9.1.0
-        version: 9.2.4(typescript@5.9.3)(webpack@5.114.1)
-      html-webpack-plugin:
-        specifier: ^5.6.8
-        version: 5.6.8(webpack@5.114.1)
-      ts-loader:
-        specifier: ^9.6.2
-        version: 9.6.2(loader-utils@3.3.1)(typescript@5.9.3)(webpack@5.114.1)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-      webpack:
-        specifier: ^5.111.1
-        version: 5.114.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(webpack-cli@7.3.3)
-      webpack-cli:
-        specifier: ^7.2.3
-        version: 7.3.3(js-yaml@5.6.1)(json5@2.2.3)(webpack-bundle-analyzer@5.4.3)(webpack-dev-server@6.4.1)(webpack@5.114.1)
-      webpack-dev-server:
-        specifier: ^6.0.0
-        version: 6.4.1(webpack-cli@7.3.3)(webpack@5.114.1)
-
   packages/ninny: {}
 
   packages/ninny-api:
@@ -769,6 +769,8 @@ importers:
         version: 0.10.0
 
   packages/ninny-utils: {}
+
+  packages/potto: {}
 
   packages/vue-reactivity:
     devDependencies:
