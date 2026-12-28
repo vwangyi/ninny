@@ -199,6 +199,7 @@ export function watch(source, cb) {
   }
 
   let oldValue;
+
   const job = () => {
     const newValue = runner();
     if (newValue !== oldValue) {
@@ -206,7 +207,6 @@ export function watch(source, cb) {
       oldValue = newValue;
     }
   };
-
   const runner = effect(getter, {
     lazy: true,
     scheduler: job,
