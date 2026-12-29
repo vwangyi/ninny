@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref, effect, computed, watch } from 'vue';
+import { reactive, ref, effect, computed, watch, toRaw } from 'vue';
 // import { reactive, ref, effect, computed, watch } from './index.js'
 
 // import { reactive, ref, effect, computed, watch } from './index.js'
@@ -27,6 +27,11 @@ function handleClick() {
   state.value++;
   console.log('state.value: ', state.value);
 }
+
+const obj = { a: 1 };
+const state1 = reactive([1, obj, 2]);
+
+console.log('indexof', state1.indexOf(obj), state1, toRaw(state1));
 </script>
 
 <template>
