@@ -21,6 +21,7 @@ export const clearDist = packageName => {
 const packages = [
   'ninny-api',
   'ninny-utils',
+  'vue-reactivity',
   // 'ninny-element',
   // 'ninny-model',
   // 'ninny',

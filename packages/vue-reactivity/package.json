@@ -12,6 +12,14 @@
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.17.1",
+  "buildOptions": {
+    "name": "@ninny/reavtivity",
+    "formats": [
+      "esm",
+      "cjs",
+      "iife"
+    ]
+  },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^28.0.1",
     "@rollup/plugin-json": "^6.1.0",
