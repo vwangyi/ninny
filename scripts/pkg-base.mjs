@@ -54,7 +54,15 @@ async function getRollupConfig(root) {
     sourcemap: true,
     external: ['vue', 'axios'], // 排除vue 由宿主提供
     plugins: [
-      nodeResolve(),
+      // nodeResolve({
+      //   mainFields: ['browser', 'module', 'main'], // 将 browser 放在最前面
+      // }),
+      nodeResolve({
+        browser: true,
+        preferBuiltins: false, // 可选：禁止优先匹配 Node 内置模块
+        mainFields: ['browser', 'module', 'main'],
+        exportConditions: ['browser', 'module', 'import', 'default'], // 确保 browser 条件优先
+      }),
       commonjs(),
       json(),
       typescript({

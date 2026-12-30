@@ -4,7 +4,15 @@
   "description": "",
   "main": "index.js",
   "module": "./dist/index.esm.js",
+  "browser": "./dist/indeax.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.esm.js",
+      "default": "./dist/index.esm.js"
+    }
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
