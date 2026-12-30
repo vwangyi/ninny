@@ -768,9 +768,9 @@ importers:
         specifier: ^0.10.0
         version: 0.10.0
 
-  packages/ninny-utils: {}
+  packages/ninny-lodash: {}
 
-  packages/potto: {}
+  packages/ninny-utils: {}
 
   packages/vue-reactivity:
     devDependencies:

@@ -7,7 +7,7 @@ export default {
       { name: '🐛 2. 修复缺陷: fix', value: 'fix' },
       { name: '📚 3. 更新文档: docs', value: 'docs' },
       { name: '📦 4. 代码重构: refactor', value: 'refactor' },
-      { name: '🚀 5. 提升性能: perf', value: 'perf' },
+      { name: '🚀 5. 性能优化: perf', value: 'perf' },
       { name: '🧪 6. 添加测试: test', value: 'test' },
       { name: '🔧 7. 杂活: chore', value: 'chore' },
       { name: '⏪ 8. 代码回滚: revert', value: 'revert' },

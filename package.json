@@ -6,12 +6,17 @@
   "type": "module",
   "scripts": {
     "dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev //#react:dev //#qiankun:dev",
-    "dev:all": "node ./scripts/dev-all.mjs",
+    "dev:all": "node ./scripts/pkg-dev-all.mjs",
     "// 开始": "pnpm --filter 子项目名 add 包名 --save-catalog   #给子包安装某个包 版本号采用Catalog的版本号",
     "nest:dev": "pnpm --filter app-node-nest dev",
-    "pkg:dev": "node ./scripts/dev.mjs",
-    "pkg:build": "node ./scripts/build.mjs",
+    "pkg:dev": "node ./scripts/pkg-dev.mjs",
+    "pkg:test": "pnpm --filter \"@ninny/utils\" publish --no-git-checks",
+    "pkg:build": "node ./scripts/pkg-build.mjs",
+    "pkg:publish": "pnpm --filter \"@ninny/utils\" publish --no-git-checks",
     "vue:dev": "pnpm --filter app-micro-vue dev",
+    "app:vue:dev": "",
+    "app:nest:dev": "",
+    "app:react:dev": "",
     "react:dev": "pnpm --filter app-micro-react dev",
     "qiankun:dev": "pnpm --filter app-main-qiankun dev",
     "// 结束": "",
@@ -28,11 +33,6 @@
     "prepare": "husky",
     "commit": "git-cz",
     "test": "vitest",
-    "// 统一build所有子包": " pnpm build:packages",
-    "build:packages": "",
-    "// 统一publish所有子包": "pnpm publish:packages",
-    "publish:packages": "",
-    "publish:utils": "pnpm --filter \"@ninny/utils\" publish --no-git-checks",
     "kill-port": "node scripts/kill-port.mjs"
   },
   "config": {
@@ -41,12 +41,25 @@
     }
   },
   "license": "ISC",
+  "author": "wangyi <vwangyi@foxmail.com> (https://vwangyi.cn)",
   "packageManager": "pnpm@10.17.1",
   "engines": {
     "node": "=22.23.2",
     "npm": ">=10.8.2",
     "pnpm": ">=10.17.1"
   },
+  "packages": [
+    "packages/ninny-api",
+    "packages/ninny-utils",
+    "packages/vue-reactivity"
+  ],
+  "homepage": "https://github.com/vwangyi",
+  "bugs": "https://github.com/vwangyi/ninny/issues",
+  "pkgFolderName": [
+    "ninny-api",
+    "ninny-utils",
+    "vue-reactivity"
+  ],
   "devDependencies": {
     "@ant-design/icons-vue": "catalog:",
     "@babel/plugin-transform-runtime": "^8.1.2",

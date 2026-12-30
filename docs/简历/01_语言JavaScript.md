@@ -286,7 +286,7 @@ typeof、instanceof、toString.call()
 
 ## 数组扁平化用 flat
 
-## 数组查询
+## 数组查询 some every find findIndex indexOf includes
 
 数组查找用 some every find 找不到返回undefined，findIndex找不到返回-1 indexOf includes
 

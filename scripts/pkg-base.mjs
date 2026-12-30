@@ -7,6 +7,7 @@ import json from '@rollup/plugin-json';
 import typescript from '@rollup/plugin-typescript';
 import vue from '@vitejs/plugin-vue';
 import postcss from 'rollup-plugin-postcss';
+import pkgJson from '../package.json' with { type: 'json' };
 
 const __filename = URL.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,8 +18,10 @@ export const clearDist = packageName => {
     fs.rmSync(dist, { recursive: true, force: true });
   }
 };
+// pkgsFilename
+console.log('pkg', pkgJson.pkgs);
 
-const packages = [
+const packages = pkgJson.packages.map(p => p.split('/')[1]) || [
   'ninny-api',
   'ninny-utils',
   'vue-reactivity',
