@@ -1,10 +1,4 @@
-
-
-
-+ 你说你会 webpack vite 你怎么证明？ 教会别人。
-+ webpack 官网：[https://webpack.docschina.org/concepts/](https://webpack.docschina.org/concepts/)
-
-
+ 
 
 + 前端构建工具 
     - 手动构建阶段
