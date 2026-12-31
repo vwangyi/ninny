@@ -300,4 +300,10 @@ export const links = [
     link: 'https://ezgif.com/reverse?err=expired',
     keywords: ['GIF免费转化软件'],
   },
+  {
+    key: Symbol(),
+    title: 'bun',
+    link: 'https://bun.com/get',
+    keywords: ['bun'],
+  },
 ];
