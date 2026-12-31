@@ -1,8 +1,8 @@
 {
   "name": "ninny",
   "private": true,
-  "version": "1.0.0",
-  "main": "index.js",
+  "version": "0.0.0",
+  "main": "main.ts",
   "type": "module",
   "scripts": {
     "dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev //#react:dev //#qiankun:dev",
@@ -21,7 +21,7 @@
     "qiankun:dev": "pnpm --filter app-main-qiankun dev",
     "// 结束": "",
     "predev": "bun run ./scripts/predev.mts --check",
-    "preinstall": "node ./scripts/preinstall.mts --check",
+    "preinstall": "bun ./scripts/preinstall.mts --check",
     "prettier": "prettier --write \"**/*.{js,ts,mjs,cjs,json,tsx,css,less,scss,vue,html,md}\"",
     "eslint": "eslint",
     "spell": "cspell lint \"(packages|apps)/**/*.{js,ts,mjs,cjs,json,css,less,scss,vue,html,md}\"",
