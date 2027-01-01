@@ -33,7 +33,6 @@
     "prepare": "husky",
     "commit": "node ./scripts/commit.mjs",
     "commit:ai": "node ./scripts/commit.mjs --ai",
-    "branch:clean": "node ./scripts/branch-clean.mjs",
     "test": "vitest",
     "kill-port": "node scripts/kill-port.mjs"
   },
