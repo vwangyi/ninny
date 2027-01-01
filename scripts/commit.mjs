@@ -4,6 +4,7 @@
  * - pnpm commit -m "message"     非交互提交，直接执行 git commit
  * - pnpm commit:ai               AI 生成中文 commit message 并自动提交
  * - pnpm commit:ai --dry-run     只预览 AI 生成的 message，不提交
+ * - pnpm commit:ai --refresh     忽略缓存，强制重新调用 AI
  *
  * 可以执行 pnpm commit:ai --dry-run 进行预览，再 pnpm commit:ai。
  */
@@ -17,6 +18,7 @@ if (args[0] === '--') args = args.slice(1);
 
 const aiMode = args.includes('--ai');
 const dryRun = args.includes('--dry-run');
+const refresh = args.includes('--refresh');
 const hasMessage = args.some(
   arg => /^-[a-zA-Z]*m/.test(arg) || /^--message(=.*)?$/.test(arg),
 );
@@ -36,13 +38,20 @@ function runCommand(command, commandArgs) {
 }
 
 async function runAiCommit() {
-  const unknownArgs = args.filter(arg => arg !== '--ai' && arg !== '--dry-run');
+  const unknownArgs = args.filter(
+    arg => !['--ai', '--dry-run', '--refresh'].includes(arg),
+  );
   if (unknownArgs.length > 0) {
     throw new Error(`commit:ai 不支持这些参数：${unknownArgs.join(' ')}`);
   }
 
   const { generateCommitMessage } = await import('./ai-commit/index.mjs');
-  const message = await generateCommitMessage();
+  // --refresh 忽略旧缓存；默认优先复用同一份 staged 改动的 message。
+  const { message, cacheHit } = await generateCommitMessage({ refresh });
+
+  if (cacheHit) {
+    console.log('\n✅ 命中 AI commit 缓存，未调用 DeepSeek');
+  }
 
   if (dryRun) {
     console.log('\nAI 生成的 commit message：');
@@ -61,6 +70,13 @@ async function runAiCommit() {
   }
   if (result.code !== 0) {
     throw new Error(`git commit 失败（退出码 ${result.code}）`);
+  }
+  // 提交成功后才清缓存；提交失败会把缓存保留给下一次重试。
+  try {
+    const { clearAiCommitCache } = await import('./ai-commit/cache.mjs');
+    await clearAiCommitCache();
+  } catch (error) {
+    console.warn(`⚠️ 清理 AI commit 缓存失败：${error.message}`);
   }
   console.log('✅ 已使用 AI 生成的 commit message 完成提交。');
 }
@@ -99,8 +115,8 @@ if (aiMode) {
     console.error('\n需要手动commit 或 检查后重试 commit:ai');
     process.exitCode = 1;
   }
-} else if (dryRun) {
-  console.error('❌ --dry-run 只能和 --ai 一起使用。');
+} else if (dryRun || refresh) {
+  console.error('❌ --dry-run / --refresh 只能和 --ai 一起使用。');
   process.exitCode = 1;
 } else {
   await runOriginalCommit();

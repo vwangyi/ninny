@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
@@ -44,6 +45,17 @@ export async function loadAiCommitConfig() {
     throw new Error('commitlint 配置中没有可用的 type。');
   }
 
+  // commitlint 规则也参与缓存 key，规则变化时旧缓存自动失效。
+  const commitlintFingerprint = createHash('sha256')
+    .update(
+      JSON.stringify({
+        rules: commitlintConfig.rules ?? {},
+        promptTypes,
+        configuredScopes,
+      }),
+    )
+    .digest('hex');
+
   return {
     rootDir: ROOT_DIR,
     provider: process.env.AI_COMMIT_PROVIDER?.trim() || DEFAULT_PROVIDER,
@@ -53,5 +65,6 @@ export async function loadAiCommitConfig() {
     maxDiffChars,
     allowedTypes,
     configuredScopes,
+    commitlintFingerprint,
   };
 }
