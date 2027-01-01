@@ -3,17 +3,17 @@ export default {
   extends: ['@commitlint/config-conventional'],
   prompt: {
     types: [
-      { name: '✨ 1. 新增功能: feat', value: 'feat' },
-      { name: '🐛 2. 修复缺陷: fix', value: 'fix' },
-      { name: '📚 3. 更新文档: docs', value: 'docs' },
-      { name: '📦 4. 代码重构: refactor', value: 'refactor' },
-      { name: '🚀 5. 性能优化: perf', value: 'perf' },
-      { name: '🧪 6. 添加测试: test', value: 'test' },
-      { name: '🔧 7. 杂活: chore', value: 'chore' },
-      { name: '⏪ 8. 代码回滚: revert', value: 'revert' },
-      { name: '🎨 9. 样式调整: style', value: 'style' },
+      { name: '✨ 01. 新增功能: feat', value: 'feat' },
+      { name: '🐛 02. 修复缺陷: fix', value: 'fix' },
+      { name: '📚 03. 更新文档: docs', value: 'docs' },
+      { name: '📦 04. 代码重构: refactor', value: 'refactor' },
+      { name: '🚀 05. 性能优化: perf', value: 'perf' },
+      { name: '🧪 06. 添加测试: test', value: 'test' },
+      { name: '🔧 07. 杂活任务: chore', value: 'chore' },
+      { name: '⏪ 08. 代码回滚: revert', value: 'revert' },
+      { name: '🎨 09. 样式调整: style', value: 'style' },
     ],
-    scopes: ['root', 'all-blue', 'new-world', 'docs', 'demo', 'packages'],
+    scopes: ['', 'api', 'cli', 'utils', 'docs'],
     allowCustomScopes: true,
     skipQuestions: ['body', 'footerPrefix', 'footer', 'breaking'], // 跳过“详细描述”和“底部信息”
     messages: {
