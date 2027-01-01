@@ -3,15 +3,41 @@ import { collectStagedContext } from './git.mjs';
 import { getProvider } from './provider.mjs';
 import { buildPromptMessages } from './prompt.mjs';
 import { parseAiCommitResponse, validateWithCommitlint } from './validate.mjs';
+import {
+  createCacheKey,
+  readCachedMessage,
+  writeCachedMessage,
+} from './cache.mjs';
 
 const MAX_ATTEMPTS = 2;
+const PROMPT_VERSION = 1;
 
-export async function generateCommitMessage() {
+export async function generateCommitMessage({ refresh = false } = {}) {
   const config = await loadAiCommitConfig();
   const context = await collectStagedContext();
   const provider = getProvider(config.provider);
   const messages = buildPromptMessages(context, config);
+  const cacheKey = createCacheKey({
+    version: PROMPT_VERSION,
+    provider: config.provider,
+    baseUrl: config.baseUrl,
+    model: config.model,
+    language: config.language,
+    maxDiffChars: config.maxDiffChars,
+    allowedTypes: config.allowedTypes,
+    configuredScopes: config.configuredScopes,
+    commitlintFingerprint: config.commitlintFingerprint,
+    messages,
+  });
   let lastError;
+
+  // 默认优先使用同一份 staged 内容上次生成的 message，--refresh 时跳过缓存。
+  if (!refresh) {
+    const cachedMessage = await readCachedMessage(cacheKey);
+    if (cachedMessage) {
+      return { message: cachedMessage, cacheHit: true };
+    }
+  }
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     let raw;
@@ -30,7 +56,12 @@ export async function generateCommitMessage() {
       if (!lint.valid) {
         throw new Error(`commitlint 校验失败：\n${lint.output || '未知错误'}`);
       }
-      return candidate.message;
+      try {
+        await writeCachedMessage(cacheKey, candidate.message);
+      } catch (error) {
+        console.warn(`⚠️ 写入 AI commit 缓存失败：${error.message}`);
+      }
+      return { message: candidate.message, cacheHit: false };
     } catch (error) {
       lastError = error;
       if (attempt >= MAX_ATTEMPTS) break;

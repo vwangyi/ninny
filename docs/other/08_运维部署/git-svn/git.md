@@ -19,11 +19,14 @@ git branch -all # 查看所有分支 git branch -a 简写
 git log --graph --pretty=oneline --abbrev-commit --all  # 查看分支合并图
  
 # 删除分支  
-git branch -d 分支名 # 删除本地分支 （会检查当前分支是否合并过）
-git branch -D 分支名 # 强制删除本地分支 （不做任何检查 强制删除 （少用））
+git branch -d 分支名 # 删除本地分支 （会做是否合并检查）
+git branch -D 分支名 # 强制删除本地分支 （不做是否合并检查 强制删除 （少用））
 git push origin --delete 分支名 # 删除远程分支  git push origin --delete image-1
 git branch -dr origin/远程分支名 # 删除追踪分支 （只是删除了本地分支和远程分支的关联 并没有删除本地和远程的分支）
 
+
+
+git push # 提交当前分支和代码 到远程
 ```
 
 
@@ -67,14 +70,8 @@ git clone 地址
 # git命令 克隆指定分支
 git clone -b dev 地址
 
-# svn令 克隆仓库
-svn checkout 地址 
-svn checkout svn://192.168.202.11/project/10_CODE/22_IPTV移动腾讯专区/01_客户端代码
-svn checkout svn://192.168.202.11/project/10_CODE/22_IPTV移动腾讯专区/01_客户端代码
-svn co 地址 # 简写 
-
 # git 提交代码
-git add .
+git add .  # 把工作区 添加到 暂存区
 git commit -m "你的提交日志信息"
 git push origin main 
 
@@ -85,20 +82,12 @@ svn commit -m "你的提交日志信息"
 
 # git 拉取代码
 git pull origin main
-svn update 
 
 # git 查看状态
 git status 
-svn status # svn 查看状态
 ```
 
 ## 末尾
-
-## 新建分支
-```sh
-git checkout -b pro # 基于当前分支新建pro分支 
-git push # 把新分支提交到远程
-```
 
 ## 拉取远程的新建分支
 ```sh
@@ -136,31 +125,25 @@ git reset --mixed <commit_id>
 
 
 
-```javascript
-incoming 进来的 
-```
+## 文件状态
+
+通过 git status 查看文件状态，
+文件状态有 untracked（未跟踪）→ modified（已改）→ staged（已暂存）→ committed（已提交）
+
+## 
+工作区
+暂存区
+本地仓库
+远程仓库
 
 
+## 
 
-master分支（固定存在） 永远和生产保持一致 
-
-dev （固定存在）分支 永远和开发环境保持一致  拉取master   提交到 master 
-
+git add . 和 git restore --staged file.txt 
 
 
-main >>> dev >>> featrue-a : featrue-a 功能分支基于dev 合并到dev  使用完 删除该分支 
+git commit 和 git reset --soft HEAD~1
 
-main >>> hotfix-a  : hotfix-a 分支    热修复分支 基于master分支 提交到master （处理生产的问题）
+git reset HEAD~1
 
-
-
-1 readme文件
-
-2 .gitignore  -- 添加git忽略文件 /node_module package-lock.json
-
-3 pageage.json  用npm init生成   添加 开发依赖和生产依赖  npm i 生成node_modules 
-
-4 创建index.js 项目入口文件. 用 node index.js 启动服务 
-
-
-
+git reset --hard HEAD~1 非常危险 丢失改动
