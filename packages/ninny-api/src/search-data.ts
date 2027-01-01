@@ -145,6 +145,12 @@ export const links = [
     keywords: ['npmjs', 'npm', '包管理'],
   },
   {
+    key: Symbol(),
+    title: 'package-json',
+    link: 'https://docs.npmjs.com/cli/v11/configuring-npm/package-json#main',
+    keywords: ['package', 'package.json'],
+  },
+  {
     key: Symbol(), // 24,
     title: 'QQ邮箱',
     link: 'https://wx.mail.qq.com/',
@@ -269,5 +275,35 @@ export const links = [
     title: 'nuxt',
     link: 'https://nuxt.zhcndoc.com/',
     keywords: ['nuxt'],
+  },
+  {
+    key: Symbol(),
+    title: '虚拟号',
+    link: 'https://5sim.net/zh/login',
+    keywords: ['虚拟号'],
+  },
+  {
+    key: Symbol(),
+    title: 'agent会员',
+    link: 'https://shop.gpt.ge/buy/21',
+    keywords: ['agent会员'],
+  },
+  {
+    key: Symbol(),
+    title: 'PDF免费去水印',
+    link: 'https://online.rightpdf.com/cn/remove-watermark',
+    keywords: ['PDF免费去水印'],
+  },
+  {
+    key: Symbol(),
+    title: 'GIF免费转化软件',
+    link: 'https://ezgif.com/reverse?err=expired',
+    keywords: ['GIF免费转化软件'],
+  },
+  {
+    key: Symbol(),
+    title: 'bun',
+    link: 'https://bun.com/get',
+    keywords: ['bun'],
   },
 ];

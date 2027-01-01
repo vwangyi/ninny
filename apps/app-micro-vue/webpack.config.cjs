@@ -27,6 +27,7 @@ module.exports = (_, { mode }) => {
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.vue', '.scss', '.css'],
       mainFiles: ['index'],
+      mainFields: ['main', 'browser', 'module'], //
       alias: { '@': path.resolve(__dirname, './src') },
       // 告诉 webpack5 这些 node 核心模块在浏览器端不需要 polyfill
       fallback: {

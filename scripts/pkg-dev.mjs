@@ -1,4 +1,4 @@
-import { getRollupConfigs } from './base.mjs';
+import { getRollupConfigs } from './pkg-base.mjs';
 import { watch } from 'rollup';
 
 async function dev() {

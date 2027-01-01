@@ -5,6 +5,7 @@ build/
 **/stats.html
 .env
 .env.*
+*.env
 .turbo
 # !.env.dev
 # !.env.production

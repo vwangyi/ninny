@@ -2,6 +2,64 @@
 
 # 想象写vue文件哪些是重点 / 核心重要的需要能做到直接写出来
 
+## 响应式数据
+
+1. 数据响应式是 数据和函数的关联。
+2. 数据是指响应式数据，比如 ref reactive props data函数。
+3. 函数是指被监控的函数 比如 模版render函数 watch的第一个参数getter computed的getter watchEffect的回调。
+4. 关联是指 被监控的函数中需要读取响应式数据的某个属性。当响应式数据被修改，被监控的函数就会重新运行。
+
+## 数据响应式实现原理
+
+getter：当读取数据时，记录是哪些函数读取数据
+setter：当修改数据时，就调用之前记录的函数。
+实现原理是 依赖收集 派发更新 defineProperty Proxy 引出 设计模式观察者模式 和 发布订阅模式
+
+## defineProperty 和 Proxy 区别
+
+1. defineProperty缺点  针对 单个属性的监听，Proxy 的好处proxy是针对整个对象监听，可以解决defineProperty的所有缺点
+2.
+
+defineProperty 的缺点：
+1 只是针对单个属性监听
+2 后续追加的属性 不支持监听
+3 影响原数组方法修改 也不支持监听, 需要重写数组修改自身的方法
+3. defineProperty 虽然支持数组的修改的监听 但仍然采用 重写数组方法 是为了解决 $set
+
+- Vue 2 为什么不能检测数组索引修改？ defineProperty 可以监听索引，但出于性能考虑 Vue 没做。因为数组可能很大，监听每个索引成本高，所以只 hack 了 7 个变异方法。
+
+Proxy缺点 不能兼容IE，导致整个vue3不支持IE
+
+vue2是Watcher vue3是effect
+
+为什么用 Proxy 而不是 Object.defineProperty
+这是面试高频对比点，回答时抓三个核心差异：
+
+维度 Vue2（defineProperty） Vue3（Proxy）
+新增/删除属性 无法直接拦截，需要 Vue.set/Vue.delete set/deleteProperty 陷阱直接支持
+数组索引与长度 需要重写数组方法（push/pop等）来变相监听 直接拦截数组的索引读写和 length 变化
+初始化性能 递归遍历所有属性并逐个定义 getter/setter 惰性代理，只有访问到嵌套对象时才递归转换
+
+## 追问 2：为什么解构 reactive 对象会丢失响应式？
+
+因为解构拿到的是属性值的一个快照，后续读写的是这个局部变量，不再经过原对象的 Proxy 陷阱，自然无法触发 track/trigger。解决方式是用 toRefs 把每个属性转成独立的 ref。
+
+## 观察者模式 和 发布订阅模式 区别
+
+追问 3：Vue3 响应式有什么局限性？
+Proxy 只能拦截对象属性的访问，无法直接追踪普通局部变量。另外，Map/Set 等集合类型需要专门的 collectionHandlers 来重写方法，不是靠普通属性陷阱实现的。深度响应式在数据量大时仍有性能开销，可用 shallowReactive/shallowRef 优化。
+
+## nextTick / 异步批量更新
+
+Vue采用异步批量更新策略，数据变化后不会立即更新 DOM，而是把 Watcher 放入队列，nextTick 的回调会在队列清空、DOM 更新后执行。
+
+- nextTick 和响应式有什么关系？ Vue 的更新是异步批量的。数据变化后不会立即更新 DOM，而是把 Watcher 放入队列，nextTick 的回调会在队列清空、DOM 更新后执行。
+
+追问 4：trigger 之后是立刻同步执行 effect 吗？
+不是。Vue3 的更新是批量异步的：trigger 会把 effect 推入队列，等当前同步代码执行完后，在微任务中统一刷新。同一个 effect 在同一批次内被多次触发只会执行一次，并且会按依赖关系排序（比如 computed 先于依赖它的渲染 effect 重算）。
+
+## Vue.set / Vue.delete
+
 ### ===============================================
 
 ### 响应式系统
@@ -26,42 +84,6 @@
 ### 路由相关
 
 ### ===============================================
-
-## 数据响应式是什么
-
-数据响应式是 数据和函数的关联。
-数据是指响应式数据，比如 ref reactive readonly props data函数 setup函数。
-函数是指被xxx监控的函数 比如 模版render函数 watchEffect回调 watch的第一个参数getter computed的getter。 vue2是Watcher vue3是effect
-关联就是指 被监控的函数中需要读取响应式数据的某个属性。当响应式数据被修改，被监控的函数就会重新运行。
-
-## 数据响应式实现原理
-
-getter：当读取数据时，记录是哪些函数读取数据
-setter：当修改数据时，就调用之前记录的函数。
-实现原理是 依赖收集 派发更新 defineProperty Proxy 引出 设计模式观察者模式 和 发布订阅模式
-
-## defineProperty 和 Proxy 区别
-
-1. defineProperty缺点  针对 单个属性的监听，Proxy 的好处proxy是针对整个对象监听，可以解决defineProperty的所有缺点
-2.
-
-defineProperty 的缺点：
-1 只是针对单个属性监听
-2 后续追加的属性 不支持监听
-3 影响原数组方法修改 也不支持监听, 需要重写数组修改自身的方法
-3. defineProperty 虽然支持数组的修改的监听 但仍然采用 重写数组方法 是为了解决 $set
-
-- Vue 2 为什么不能检测数组索引修改？ defineProperty 可以监听索引，但出于性能考虑 Vue 没做。因为数组可能很大，监听每个索引成本高，所以只 hack 了 7 个变异方法。
-
-Proxy缺点 不能兼容IE，导致整个vue3不支持IE
-
-## 观察者模式 和 发布订阅模式 区别
-
-## nextTick / 异步批量更新
-
-Vue采用异步批量更新策略，数据变化后不会立即更新 DOM，而是把 Watcher 放入队列，nextTick 的回调会在队列清空、DOM 更新后执行。
-
-- nextTick 和响应式有什么关系？ Vue 的更新是异步批量的。数据变化后不会立即更新 DOM，而是把 Watcher 放入队列，nextTick 的回调会在队列清空、DOM 更新后执行。
 
 ## 异步批量更新
 
@@ -134,6 +156,9 @@ ref与reactive 是 Vue 3 新推出的主要 API 之一，它们主要用于响�
 3、ref 函数可以接收原始数据类型与引用数据类型。reactive 函数只能接收引用数据类型，比如对象。
 
 4、ref 底层还是使用 reactive 来做，ref 是在 reactive 上在进行了封装，增强了其能力，使它支持了对原始数据类型的处理。
+
+追问 1：ref 和 reactive 的响应式原理有什么不同？
+reactive 用 Proxy 代理整个对象。ref 对基本类型用 getter/setter 包装一个 { value } 对象；如果传入的是对象，内部会转交给 reactive 处理。
 
 ## watch和comouted区别
 

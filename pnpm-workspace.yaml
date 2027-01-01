@@ -1,5 +1,15 @@
 packages:
+  - apps/app-main-qiankun
+  - apps/app-micro-nuxt
+  - apps/app-micro-react
+  - apps/app-micro-vue
+  - apps/app-micro-vue2
+  - apps/app-micro-web
   - apps/*
+  - packages/ninny
+  - packages/ninny-api
+  - packages/ninny-utils
+  - packages/vue-reactivity
   - packages/*
   - '!**/demo/**'
 
@@ -29,7 +39,7 @@ catalog:
   pinia: ^4.0.2
   pinia-plugin-persistedstate: ^4.7.1
   prismjs: ^1.30.0
-  qiankun: 3.0.0-rc.22
+  qiankun: ^3.1.0
   react-router-dom: ^7.18.7
   socket.io-client: ^4.8.3
   spark-md5: ^3.0.2

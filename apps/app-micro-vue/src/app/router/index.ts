@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from 'vue-router';
 
 export const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/list' },
+  { path: '/demo', name: 'Demo', component: () => import('@/pages/demo') },
   { path: '/list', name: 'Search', component: () => import('@/pages/search') },
   { path: '/render', component: () => import('@/pages/render') },
   { path: '/teller', component: () => import('@/pages/teller') },

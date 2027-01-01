@@ -1,4 +1,4 @@
-import { getRollupConfigs, clearDist } from './base.mjs';
+import { getRollupConfigs, clearDist } from './pkg-base.mjs';
 import { rollup } from 'rollup';
 import terser from '@rollup/plugin-terser';
 
