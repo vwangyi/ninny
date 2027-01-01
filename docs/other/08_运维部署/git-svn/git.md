@@ -29,7 +29,14 @@ git branch -dr origin/远程分支名 # 删除追踪分支 （只是删除了本
 git push # 提交当前分支和代码 到远程
 ```
 
-
+```sh 
+git add . # 把 代码 从 工作区 放到 暂存区
+git restore --staged file.txt  # 把代码 从 暂存区 回退到 工作区 
+git commit # 从暂存区 到 本地仓库
+git reset --soft HEAD~1 # 从本地仓库 回到 暂存区
+git reset HEAD~1 # 从本地仓库 回到 工作区 
+git reset --hard HEAD~1 # 非常危险 丢失改动
+```
 ## git项目分支 
 ```sh 
 - main分支： 和生产环境一致
@@ -63,10 +70,6 @@ git push # 提交当前分支和代码 到远程
 
 ## git 和 svn 
 ```shell
-
-# git命令 克隆仓库
-git clone 地址
-
 # git命令 克隆指定分支
 git clone -b dev 地址
 
@@ -75,11 +78,6 @@ git add .  # 把工作区 添加到 暂存区
 git commit -m "你的提交日志信息"
 git push origin main 
 
-# svm 提交代码  
-svn add new-file.html # 添加单个文件
-svn add . # 添加所有
-svn commit -m "你的提交日志信息"
-
 # git 拉取代码
 git pull origin main
 
@@ -87,12 +85,13 @@ git pull origin main
 git status 
 ```
 
-## 末尾
-
 ## 拉取远程的新建分支
 ```sh
 ## 不推荐使用git pull 拉取远程的新建分支 
 git fetch origin # origin是默认仓库名 可以省略
+
+
+git pull 等于 git fetch + get merge 
 ```
 
 
@@ -138,12 +137,3 @@ git reset --mixed <commit_id>
 
 
 ## 
-
-git add . 和 git restore --staged file.txt 
-
-
-git commit 和 git reset --soft HEAD~1
-
-git reset HEAD~1
-
-git reset --hard HEAD~1 非常危险 丢失改动
