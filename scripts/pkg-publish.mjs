@@ -7,12 +7,16 @@
  *   pnpm pkg:publish beta --dry-run   只预览，不修改 package.json，也不发布
  *   pnpm pkg:publish patch --yes      跳过确认（适合 CI）
  *
+ * 通过 pnpm pkg:publish 运行时会先执行 git pull --ff-only 和 pnpm pkg:build，
+ * 任一步失败都会终止流程，不会进入本脚本。
+ *
  * 规则：
  * 1. 发布范围取自根 package.json 的 packages 字段（与 pkg-base 保持一致），private 包会跳过
  * 2. 所有子包以当前最高版本为基准，统一升级到同一个版本
  * 3. alpha / beta / rc 发布到同名 dist-tag，正式版发布到 latest
- * 4. 只修改 package.json 的 version 并逐个 pnpm publish，不会自动提交 git
+ * 4. 只修改 package.json 的 version 并逐个 pnpm publish
  * 5. 发布前自动执行 npm whoami，未登录时自动执行 npm login，登录失败则中止发布
+ * 6. 发布成功后自动 git add .、pnpm commit -m、git push，任意一步失败都提示手动检查
  */
 import { Separator, ValidationError, createPrompt } from '@inquirer/core';
 import { isDownKey, isEnterKey, isSpaceKey, isUpKey } from '@inquirer/core';
@@ -282,9 +286,10 @@ function printHelp() {
 
 说明：
   - 发布范围取自根 package.json 的 packages 字段，private 包会跳过
+  - 通过 pnpm pkg:publish 运行会先 git pull --ff-only、pnpm pkg:build，失败则停止
   - 所有子包以当前最高版本为基准，统一升级到同一版本
   - 发布前自动检查 npm 登录状态，未登录时会执行 npm login
-  - 版本号只写入各子包的 package.json，不会自动提交 git
+  - 发布成功后自动 git add .、pnpm commit，并 git push
 `);
 }
 
@@ -690,6 +695,46 @@ async function ensureNpmLogin() {
   console.log(`✅ npm 登录成功${username ? `：${username}` : ''}`);
 }
 
+function runCommand(command, args, { cwd = ROOT_DIR, shell = false } = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: 'inherit',
+      shell,
+      env: { ...process.env, FORCE_COLOR: process.env.FORCE_COLOR ?? '1' },
+    });
+    child.once('error', reject);
+    child.once('close', (code, signal) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+      reject(
+        new Error(
+          signal
+            ? `${command} ${args.join(' ')} 被信号 ${signal} 中断`
+            : `${command} ${args.join(' ')} 失败（退出码 ${code}）`,
+        ),
+      );
+    });
+  });
+}
+
+async function commitAndPush(targetVersion) {
+  const message = `chore(release): 发布 ${targetVersion} 版本`;
+  console.log(`\n📝 自动提交并推送发布结果：${message}`);
+  await runCommand('git', ['add', '.']);
+
+  const invocation = getPnpmInvocation();
+  await runCommand(
+    invocation.command,
+    [...invocation.args, 'commit', '-m', message],
+    { shell: invocation.shell },
+  );
+  await runCommand('git', ['push']);
+  console.log('✅ 已自动提交并推送到远程仓库。');
+}
+
 function runPnpmPublish(packageDir, { access, tag }) {
   const invocation = getPnpmInvocation();
   const args = [
@@ -882,7 +927,17 @@ async function main() {
   console.log(
     `\n🎉 全部发布完成：${published.length} 个子包已发布为 ${targetVersion}（dist-tag：${tag}）。`,
   );
-  console.log('版本号修改尚未提交到 git，请检查后提交。');
+
+  try {
+    await commitAndPush(targetVersion);
+  } catch (error) {
+    console.error('\n❌ 自动commit 失败 需要手动检查 提交');
+    console.error(`失败原因：${error.message}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log('🎉 发布、自动提交和推送全部完成。');
 }
 
 const isMain = (() => {
