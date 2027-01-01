@@ -59,6 +59,14 @@ function isSensitiveFile(filePath) {
   );
 }
 
+export async function getGitDir() {
+  const result = await runGit(['rev-parse', '--absolute-git-dir']);
+  if (result.code !== 0) {
+    throw new Error(`获取 git 目录失败：${result.stderr.trim()}`);
+  }
+  return result.stdout.trim();
+}
+
 export async function collectStagedContext() {
   const nameStatus = await runGit(['diff', '--cached', '--name-status']);
   if (nameStatus.code !== 0) {
