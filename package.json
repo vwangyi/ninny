@@ -32,6 +32,7 @@
     "precommit": "lint-staged",
     "prepare": "husky",
     "commit": "node ./scripts/commit.mjs",
+    "commit:ai": "node ./scripts/commit.mjs --ai",
     "test": "vitest",
     "kill-port": "node scripts/kill-port.mjs"
   },
