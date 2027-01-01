@@ -280,7 +280,7 @@ function printHelp() {
   也支持中文：大版本 / 中版本 / 小版本
 
 交互菜单：
-  ↑ / ↓ 移动，空格直接确认当前选项（不需要 Enter）
+  ↑ / ↓ 移动, 空格或enter 直接确认当前选项
   版本类型默认高亮 patch 小版本
   发布前会再确认一次，Ctrl+C 取消
 
@@ -289,7 +289,7 @@ function printHelp() {
   - 通过 pnpm pkg:publish 运行会先 git pull --ff-only、pnpm pkg:build，失败则停止
   - 所有子包以当前最高版本为基准，统一升级到同一版本
   - 发布前自动检查 npm 登录状态，未登录时会执行 npm login
-  - 发布成功后自动 git add .、pnpm commit，并 git push
+  - 发布成功后自动 git add . 和 pnpm commit, 并 git push
 `);
 }
 
