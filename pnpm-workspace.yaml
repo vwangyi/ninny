@@ -7,11 +7,19 @@ packages:
   - apps/app-micro-web
   - apps/*
   - packages/ninny
-  - packages/ninny-api
-  - packages/ninny-utils
+  - packages/api
+  - packages/utils
   - packages/vue-reactivity
   - packages/*
   - '!**/demo/**'
+
+allowBuilds:
+  '@parcel/watcher': set this to true or false
+  '@scarf/scarf': set this to true or false
+  core-js: set this to true or false
+  es5-ext: set this to true or false
+  esbuild: set this to true or false
+  vue-demi: set this to true or false
 
 catalog:
   '@ant-design/icons-vue': ^7.0.1

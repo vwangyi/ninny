@@ -38,6 +38,11 @@ console.log(process.env.NODE_ENV, process.env.NODE_ENV === 'development');
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         timezone: 'Z',
         logging: true,
+        ssl: {
+          // 根据你的SSL配置填写，例如：
+          rejectUnauthorized: process.env.NODE_ENV === 'production', //  生产环境建议设为true以验证服务器证书
+          // ca: fs.readFileSync('/path/to/ca-cert.pem'), // 如果需要指定CA证书
+        },
       }),
     }),
     // 自定义日志模块

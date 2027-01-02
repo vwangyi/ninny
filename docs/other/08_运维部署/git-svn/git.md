@@ -136,4 +136,11 @@ git reset --mixed <commit_id>
 远程仓库
 
 
-## 
+## 上游分支
+上游分支往往指的是远程同名分支，而不是父分支。git没有父分支概念，基于a分支创建b分支，a就是b的父分支。
+
+## 配置
+```sh
+git config --global fetch.prune true
+# 设置后，你每次执行普通的git fetch或git pull时，Git都会自动移除本地失效的远程引用。
+```

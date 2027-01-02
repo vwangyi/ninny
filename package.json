@@ -1,12 +1,11 @@
 {
   "name": "ninny",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.1",
   "main": "main.ts",
   "type": "module",
   "scripts": {
     "dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev //#react:dev //#qiankun:dev",
-    "dev:all": "node ./scripts/pkg-dev-all.mjs",
     "// 开始": "pnpm --filter 子项目名 add 包名 --save-catalog   #给子包安装某个包 版本号采用Catalog的版本号",
     "nest:dev": "pnpm --filter app-node-nest dev",
     "pkg:dev": "node ./scripts/pkg-dev.mjs",
@@ -43,22 +42,22 @@
   },
   "license": "ISC",
   "author": "wangyi <vwangyi@foxmail.com> (https://vwangyi.cn)",
-  "packageManager": "pnpm@10.17.1",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "=22.23.2",
     "npm": ">=10.8.2",
     "pnpm": ">=10.17.1"
   },
   "packages": [
-    "packages/ninny-api",
-    "packages/ninny-utils",
+    "packages/api",
+    "packages/utils",
     "packages/vue-reactivity"
   ],
   "homepage": "https://github.com/vwangyi",
   "bugs": "https://github.com/vwangyi/ninny/issues",
   "pkgFolderName": [
-    "ninny-api",
-    "ninny-utils",
+    "api",
+    "utils",
     "vue-reactivity"
   ],
   "devDependencies": {
@@ -130,6 +129,8 @@
     "webpack-dev-server": "^5.2.7"
   },
   "dependencies": {
+    "@ninny/api": "workspace:*",
+    "@ninny/utils": "workspace:*",
     "@qiankunjs/bundler-plugin": "catalog:",
     "@tanstack/vue-query": "catalog:",
     "@tanstack/vue-query-devtools": "catalog:",
@@ -148,8 +149,6 @@
     "lodash": "catalog:",
     "lodash-es": "file:node_packages/lodash-es-4.18.1.tgz",
     "marked": "catalog:",
-    "@ninny/api": "workspace:*",
-    "@ninny/utils": "workspace:*",
     "pinia": "catalog:",
     "pinia-plugin-persistedstate": "catalog:",
     "prismjs": "catalog:",

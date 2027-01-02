@@ -74,6 +74,5 @@ const data = ref([
   height: auto;
   margin-bottom: 40px; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
   margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.2));
-  background-color: v-bind('bgc().backgroundColor');
 }
 </style>

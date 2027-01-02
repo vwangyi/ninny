@@ -22,8 +22,8 @@ export const clearDist = packageName => {
 console.log('pkg', pkgJson.pkgs);
 
 const packages = pkgJson.packages.map(p => p.split('/')[1]) || [
-  'ninny-api',
-  'ninny-utils',
+  'api',
+  'utils',
   'vue-reactivity',
   // 'ninny-element',
   // 'ninny-model',
