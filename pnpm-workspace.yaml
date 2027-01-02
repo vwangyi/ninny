@@ -7,8 +7,8 @@ packages:
   - apps/app-micro-web
   - apps/*
   - packages/ninny
-  - packages/ninny-api
-  - packages/ninny-utils
+  - packages/api
+  - packages/utils
   - packages/vue-reactivity
   - packages/*
   - '!**/demo/**'

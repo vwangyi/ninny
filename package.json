@@ -49,15 +49,15 @@
     "pnpm": ">=10.17.1"
   },
   "packages": [
-    "packages/ninny-api",
-    "packages/ninny-utils",
+    "packages/api",
+    "packages/utils",
     "packages/vue-reactivity"
   ],
   "homepage": "https://github.com/vwangyi",
   "bugs": "https://github.com/vwangyi/ninny/issues",
   "pkgFolderName": [
-    "ninny-api",
-    "ninny-utils",
+    "api",
+    "utils",
     "vue-reactivity"
   ],
   "devDependencies": {

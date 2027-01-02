@@ -115,10 +115,10 @@ importers:
     dependencies:
       '@ninny/api':
         specifier: workspace:*
-        version: link:packages/ninny-api
+        version: link:packages/api
       '@ninny/utils':
         specifier: workspace:*
-        version: link:packages/ninny-utils
+        version: link:packages/utils
       '@qiankunjs/bundler-plugin':
         specifier: 'catalog:'
         version: 0.0.1-rc.2(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.114.1)
@@ -499,10 +499,10 @@ importers:
         version: 7.0.1(vue@file:node_packages/vue-3.5.42.tgz(typescript@5.9.3))
       '@ninny/api':
         specifier: workspace:*
-        version: link:../../packages/ninny-api
+        version: link:../../packages/api
       '@ninny/utils':
         specifier: workspace:*
-        version: link:../../packages/ninny-utils
+        version: link:../../packages/utils
       '@tanstack/vue-query':
         specifier: 'catalog:'
         version: 5.108.9(vue@file:node_packages/vue-3.5.42.tgz(typescript@5.9.3))
@@ -738,7 +738,7 @@ importers:
 
   packages/ninny: {}
 
-  packages/ninny-api:
+  packages/api:
     dependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -773,7 +773,7 @@ importers:
 
   packages/ninny-lodash: {}
 
-  packages/ninny-utils: {}
+  packages/utils: {}
 
   packages/vue-reactivity:
     devDependencies:
